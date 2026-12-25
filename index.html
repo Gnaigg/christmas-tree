@@ -392,6 +392,7 @@
     #btn-simple-card-enter,
     #btn-enter-special-tree,
     #btn-enter-hayang-tree,
+    #btn-enter-family-tree,
     #btn-replay-card,
     #btn-replay-hayang-card,
     #btn-cancel-place,
@@ -437,7 +438,8 @@
     #btn-open-wish-from-wall,
     #btn-trigger-santa,
     #btn-enter-special-tree,
-    #btn-enter-hayang-tree {
+    #btn-enter-hayang-tree,
+    #btn-enter-family-tree {
       background: var(--acc) !important;
       border: 1.5px solid var(--acc) !important;
       color: #fff !important;
@@ -453,7 +455,8 @@
     #btn-open-wish-from-wall:hover,
     #btn-trigger-santa:hover,
     #btn-enter-special-tree:hover,
-    #btn-enter-hayang-tree:hover {
+    #btn-enter-hayang-tree:hover,
+    #btn-enter-family-tree:hover {
       background: var(--fg) !important;
       border-color: var(--fg) !important;
       color: var(--bg) !important;
@@ -759,7 +762,8 @@
 
     /* ── Khung thiệp đặc biệt (Thảo Nguyên & Hayang) ── */
     #special-card-view,
-    #special-card-hayang-view {
+    #special-card-hayang-view,
+    #special-card-family-view {
       border-radius: 0 !important;
       border: 2px solid var(--fg) !important;
       border-top: 6px solid var(--acc) !important;
@@ -767,7 +771,8 @@
       clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
     }
     #special-card-view .bg-\[\#fffdf8\],
-    #special-card-hayang-view .bg-\[\#fffdf8\] {
+    #special-card-hayang-view .bg-\[\#fffdf8\],
+    #special-card-family-view .bg-\[\#fffdf8\] {
       background: #f4efe6 !important;
       color: #161412 !important;
     }
@@ -776,18 +781,23 @@
     #special-card-view span.rounded-full,
     #special-card-hayang-view .mascot-badge,
     #special-card-hayang-view .milestone-item > div:last-child,
-    #special-card-hayang-view span.rounded-full {
+    #special-card-hayang-view span.rounded-full,
+    #special-card-family-view .mascot-badge,
+    #special-card-family-view .milestone-item > div:last-child,
+    #special-card-family-view span.rounded-full {
       border-radius: 0 !important;
     }
     #special-card-view .milestone-item > div:last-child,
-    #special-card-hayang-view .milestone-item > div:last-child {
+    #special-card-hayang-view .milestone-item > div:last-child,
+    #special-card-family-view .milestone-item > div:last-child {
       border-width: 1.5px !important;
       border-color: #161412 !important;
       box-shadow: 3px 3px 0 rgba(22, 20, 18, 0.16) !important;
       clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
     }
     #btn-replay-card,
-    #btn-replay-hayang-card {
+    #btn-replay-hayang-card,
+    #btn-replay-family-card {
       background: #f4efe6 !important;
       border: 1.5px solid #161412 !important;
       color: #161412 !important;
@@ -795,7 +805,8 @@
       clip-path: polygon(0 0, 100% 0, 100% 68%, 88% 100%, 0 100%);
     }
     #btn-replay-card:hover,
-    #btn-replay-hayang-card:hover {
+    #btn-replay-hayang-card:hover,
+    #btn-replay-family-card:hover {
       background: #161412 !important;
       color: #f4efe6 !important;
     }
@@ -1448,6 +1459,47 @@
           <button id="btn-replay-hayang-card" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-700">↺ Xem lại</button>
           <button id="btn-enter-hayang-tree" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 hover:opacity-95 text-white text-sm font-extrabold shadow-lg">
             💖 Mở cây thông của Hayang
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Special 2-Page Open Greeting Card for Family (Mẹ Oanh 28-01-1986, Bố 04-07-1982, Minh Anh 12-10-2015) -->
+    <div id="special-card-family-view" class="hidden w-full max-w-4xl max-h-[88vh] flex flex-col sm:flex-row rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-200/50 bg-[#fffdf8]">
+      <div class="relative w-full sm:w-1/2 bg-[#0b1736] shrink-0 overflow-hidden">
+        <img src="https://ztfbgikzyfcqdynrgfct.supabase.co/storage/v1/object/public/tree-photos/special-card-cover.jpg" alt="Merry Christmas Card" class="w-full h-56 sm:h-full object-cover" />
+        <div class="hidden sm:block absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-black/25 to-transparent pointer-events-none"></div>
+      </div>
+
+      <div class="relative w-full sm:w-1/2 min-h-[380px] sm:min-h-[500px] bg-[#fffdf8] text-slate-800 p-5 flex flex-col justify-between overflow-hidden">
+        <div class="text-center z-10">
+          <span id="fam-card-badge" class="inline-block px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-800 text-[11px] font-bold">💐 Gửi Mẹ Oanh</span>
+        </div>
+
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 500" preserveAspectRatio="none">
+          <path id="family-sleigh-route-path" d="M 30 70 C 210 85, 340 165, 200 245 C 65 320, 120 395, 360 430" fill="none" stroke="rgba(228,87,46,0.32)" stroke-width="3" stroke-dasharray="8 8" />
+        </svg>
+        <div id="family-card-sleigh-runner" class="absolute z-20 text-3xl pointer-events-none drop-shadow-md" style="left: 8%; top: 14%; transform: translate(-50%,-50%)">🛷🦌</div>
+
+        <div class="relative z-10 flex-1 flex flex-col justify-around py-3 px-1 gap-2">
+          <div id="fam-ms-1" class="milestone-item flex items-center gap-3 self-start max-w-[90%]">
+            <div id="fam-ms-1-icon" class="mascot-badge w-11 h-11 rounded-2xl bg-amber-100 border border-amber-300 flex items-center justify-center text-2xl shrink-0 shadow-sm">🧸</div>
+            <div id="fam-ms-1-text" class="bg-amber-50 border border-amber-200 rounded-2xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 font-semibold shadow-sm"></div>
+          </div>
+          <div id="fam-ms-2" class="milestone-item flex items-center gap-3 self-end flex-row-reverse max-w-[90%]">
+            <div id="fam-ms-2-icon" class="mascot-badge w-11 h-11 rounded-2xl bg-sky-100 border border-sky-300 flex items-center justify-center text-2xl shrink-0 shadow-sm">💐</div>
+            <div id="fam-ms-2-text" class="bg-sky-50 border border-sky-200 rounded-2xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 font-semibold text-right shadow-sm"></div>
+          </div>
+          <div id="fam-ms-3" class="milestone-item flex items-center gap-3 self-start max-w-[90%]">
+            <div id="fam-ms-3-icon" class="mascot-badge w-11 h-11 rounded-2xl bg-rose-100 border border-rose-300 flex items-center justify-center text-2xl shrink-0 shadow-sm">🏠</div>
+            <div id="fam-ms-3-text" class="bg-rose-50 border border-rose-200 rounded-2xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 font-semibold shadow-sm"></div>
+          </div>
+        </div>
+
+        <div class="z-10 flex gap-2 pt-2">
+          <button id="btn-replay-family-card" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-700">↺ Xem lại</button>
+          <button id="btn-enter-family-tree" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 hover:opacity-95 text-white text-sm font-extrabold shadow-lg">
+            💐 Mở cây thông
           </button>
         </div>
       </div>
@@ -3624,6 +3676,76 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
   const SPECIAL_BDAY = '12102008';
   // Special dates for Hayang: 25 - 05 - 2001 (DDMMYYYY) or 05 - 25 - 2001 (MMDDYYYY)
   const HAYANG_BDAYS = ['25052001', '05252001'];
+  // Family special dates: Mẹ Oanh (28/01/1986), Bố (04/07/1982), Em gái Minh Anh (12/10/2015)
+  let currentFamilyKey = null;
+  const FAMILY_SPECIALS = {
+    '28011986': {
+      key: 'mom',
+      badge: '💐 Gửi Mẹ Oanh',
+      title: 'Cây thông của Mẹ Oanh 💐',
+      greeting: 'Giáng sinh an lành nha Mẹ — cảm ơn Mẹ đã luôn yêu thương và chăm sóc gia đình mình ✨',
+      theme: 'cozy',
+      light: 'warm',
+      btnText: '💐 Mở cây thông của Mẹ',
+      milestones: [
+        { icon: '🧸', text: 'Món quà nhỏ thôi, mong luôn mỉm cười thật tươi' },
+        { icon: '💐', text: 'Nhớ giữ gìn sức khỏe, nghỉ ngơi nhiều hơn nha' },
+        { icon: '🏠', text: 'Chúc một mùa Giáng sinh thật ấm áp và bình an' }
+      ],
+      wishes: [
+        { id: 'mom1', name: 'Con gửi Mẹ Oanh', text: 'Chúc Mẹ một mùa Giáng sinh an lành, thật nhiều sức khỏe và luôn bình an bên cả nhà mình 💐', shape: 'heart', color: '#f472b6', likes: 99, pos: [0.3, 5.5, 1.5], ts: '25/12' },
+        { id: 'mom2', name: 'Cảm ơn Mẹ', text: 'Cảm ơn Mẹ vì bao năm luôn tận tụy lo lắng, chăm sóc từng bữa ăn giấc ngủ cho con và gia đình ✨', shape: 'star', color: '#fbbf24', likes: 99, pos: [-1.2, 4.3, 1.75], ts: '25/12' },
+        { id: 'mom3', name: 'Nhắc nhẹ Mẹ', text: 'Mẹ vất vả nhiều rồi, nhớ nghỉ ngơi sớm, ăn uống đầy đủ và giữ sức khỏe thật tốt nha Mẹ ❤️', shape: 'bell', color: '#fda4af', likes: 99, pos: [1.55, 3.55, 1.52], ts: '25/12' },
+        { id: 'mom4', name: 'Năm mới bình an', text: 'Chúc Mẹ sang năm mới luôn trẻ đẹp, rạng rỡ và mọi điều mong ước đều thành hiện thực.', shape: 'snowflake', color: '#fef08a', likes: 99, pos: [-1.72, 3.15, -1.1], ts: '25/12' },
+        { id: 'mom5', name: 'Nhà mình có Mẹ', text: 'Có Mẹ ở đâu thì nơi đó luôn là ngôi nhà ấm áp và hạnh phúc nhất của con 🏠', shape: 'diamond', color: '#fb7185', likes: 99, pos: [0.5, 2.8, -2.28], ts: '25/12' },
+        { id: 'mom6', name: 'Merry Christmas', text: 'Con yêu Mẹ nhiều lắm! Mong Noel năm nay và nhiều năm sau Mẹ vẫn luôn vui như hôm nay 🥰', shape: 'heart', color: '#e4572e', likes: 99, pos: [-0.85, 6.0, -0.92], ts: '25/12' }
+      ]
+    },
+    '04071982': {
+      key: 'dad',
+      badge: '🌟 Gửi Bố',
+      title: 'Cây thông của Bố 🌟',
+      greeting: 'Giáng sinh an lành nha Bố — cảm ơn Bố đã luôn là trụ cột vững chắc của gia đình mình ✨',
+      theme: 'aurora',
+      light: 'warm',
+      btnText: '🌟 Mở cây thông của Bố',
+      milestones: [
+        { icon: '☕', text: 'Món quà nhỏ thôi, chúc luôn vui khỏe và bình an' },
+        { icon: '🌟', text: 'Công việc bận rộn cũng nhớ giữ gìn sức khỏe nha' },
+        { icon: '🏡', text: 'Chúc một mùa Giáng sinh an lành và thật nhiều niềm vui' }
+      ],
+      wishes: [
+        { id: 'dad1', name: 'Con gửi Bố', text: 'Chúc Bố một mùa Giáng sinh ấm áp, thật nhiều sức khỏe và luôn vững vàng bên gia đình mình 🌟', shape: 'star', color: '#fbbf24', likes: 99, pos: [0.3, 5.5, 1.5], ts: '25/12' },
+        { id: 'dad2', name: 'Cảm ơn Bố', text: 'Cảm ơn Bố đã luôn âm thầm gánh vác, hy sinh và dạy bảo con nên người suốt bao năm qua ✨', shape: 'diamond', color: '#38bdf8', likes: 99, pos: [-1.2, 4.3, 1.75], ts: '25/12' },
+        { id: 'dad3', name: 'Nhắc nhẹ Bố', text: 'Dạo này làm việc vất vả rồi, Bố nhớ giữ gìn sức khỏe, nghỉ ngơi điều độ hơn nha Bố ❤️', shape: 'bell', color: '#f59e0b', likes: 99, pos: [1.55, 3.55, 1.52], ts: '25/12' },
+        { id: 'dad4', name: 'Năm mới vạn sự như ý', text: 'Mong sang năm mới công việc của Bố luôn thuận lợi, suôn sẻ và gặp thật nhiều may mắn.', shape: 'snowflake', color: '#93c5fd', likes: 99, pos: [-1.72, 3.15, -1.1], ts: '25/12' },
+        { id: 'dad5', name: 'Điểm tựa vững chắc', text: 'Dù ngoài kia có thế nào, Bố vẫn luôn là chỗ dựa đáng tin cậy và là niềm tự hào của con 🏡', shape: 'star', color: '#fde047', likes: 99, pos: [0.5, 2.8, -2.28], ts: '25/12' },
+        { id: 'dad6', name: 'Merry Christmas', text: 'Con yêu Bố rất nhiều! Chúc Bố Noel năm nay thật bình an và nhiều niềm vui 🥰', shape: 'heart', color: '#e4572e', likes: 99, pos: [-0.85, 6.0, -0.92], ts: '25/12' }
+      ]
+    },
+    '12102015': {
+      key: 'sister',
+      badge: '🎀 Gửi Minh Anh',
+      title: 'Cây thông của Minh Anh 🎀',
+      greeting: 'Giáng sinh vui vẻ nha Minh Anh — chúc em gái luôn chăm ngoan, học giỏi và cười thật tươi ✨',
+      theme: 'frost',
+      light: 'rainbow',
+      btnText: '🎀 Mở cây thông của Minh Anh',
+      milestones: [
+        { icon: '🎁', text: 'Món quà Noel nhỏ gửi tặng dịp Giáng sinh' },
+        { icon: '📚', text: 'Chúc luôn vui vẻ, may mắn và nhiều sức khỏe' },
+        { icon: '⛄', text: 'Chúc một mùa Giáng sinh ngập tràn niềm vui và kẹo ngọt' }
+      ],
+      wishes: [
+        { id: 'sis1', name: 'Anh gửi Minh Anh', text: 'Giáng sinh vui vẻ nha cô em gái nhỏ! Chúc Minh Anh nhận được thật nhiều quà và kẹo ngọt 🎁', shape: 'heart', color: '#f472b6', likes: 99, pos: [0.3, 5.5, 1.5], ts: '25/12' },
+        { id: 'sis2', name: 'Học thật giỏi nhé', text: 'Năm mới chúc Minh Anh học hành tiến bộ, điểm cao chót vót và luôn tự tin vào bản thân 📚', shape: 'star', color: '#fbbf24', likes: 99, pos: [-1.2, 4.3, 1.75], ts: '25/12' },
+        { id: 'sis3', name: 'Nhắc nhẹ em gái', text: 'Nhớ ăn ngoan, ngủ sớm, giữ ấm khi trời lạnh để lúc nào cũng khỏe mạnh tràn đầy năng lượng nha ⛄', shape: 'snowflake', color: '#38bdf8', likes: 99, pos: [1.55, 3.55, 1.52], ts: '25/12' },
+        { id: 'sis4', name: 'Cười thật tươi', text: 'Mong em gái lúc nào cũng hồn nhiên, vui vẻ, bớt nhõng nhẽo với anh chút xíu nha 😄', shape: 'candycane', color: '#fb7185', likes: 99, pos: [-1.72, 3.15, -1.1], ts: '25/12' },
+        { id: 'sis5', name: 'Em gái đáng yêu', text: 'Cảm ơn Minh Anh vì luôn làm cho cả nhà mình thêm rộn ràng tiếng cười mỗi ngày ✨', shape: 'diamond', color: '#a78bfa', likes: 99, pos: [0.5, 2.8, -2.28], ts: '25/12' },
+        { id: 'sis6', name: 'Merry Christmas', text: 'Noel năm nay hay nhiều năm sau nữa, anh vẫn luôn thương Minh Anh nhất! 🥰', shape: 'bell', color: '#34d399', likes: 99, pos: [-0.85, 6.0, -0.92], ts: '25/12' }
+      ]
+    }
+  };
   const bdayDigits = [0, 1, 0, 1, 2, 0, 0, 8];
   let bdayConfirmed = false;
   let sleighCardTimer = null;
@@ -3676,6 +3798,79 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     rebuildOrnaments();
   }
 
+  function applySpecialFamilyTree(code) {
+    const f = FAMILY_SPECIALS[code];
+    if (!f) return;
+    currentFamilyKey = code;
+    isSpecialLoveTree = true;
+    isSecretUnlocked = true;
+    treeMeta = { title: f.title, greeting: f.greeting };
+    wishes = f.wishes.map(w => ({ ...w, pos: [...w.pos] }));
+    applyTheme(f.theme);
+    setLightMode(f.light);
+    loveHeartsGroup.visible = true;
+    applySecretLockState();
+    saveState();
+    rebuildOrnaments();
+  }
+
+  function playFamilyCardAnimation(code) {
+    const f = FAMILY_SPECIALS[code || currentFamilyKey];
+    if (!f) return;
+    currentFamilyKey = code || currentFamilyKey;
+    const overlay = document.getElementById('card-overlay');
+    document.getElementById('simple-card-view').classList.add('hidden');
+    document.getElementById('special-card-view').classList.add('hidden');
+    document.getElementById('special-card-hayang-view').classList.add('hidden');
+    document.getElementById('special-card-family-view').classList.remove('hidden');
+
+    document.getElementById('fam-card-badge').textContent = f.badge;
+    document.getElementById('btn-enter-family-tree').textContent = f.btnText;
+    f.milestones.forEach((m, i) => {
+      const iconEl = document.getElementById(`fam-ms-${i + 1}-icon`);
+      const txtEl = document.getElementById(`fam-ms-${i + 1}-text`);
+      if (iconEl) iconEl.textContent = m.icon;
+      if (txtEl) txtEl.textContent = m.text;
+    });
+
+    overlay.classList.remove('hidden');
+    ['fam-ms-1', 'fam-ms-2', 'fam-ms-3'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('revealed');
+    });
+    const runner = document.getElementById('family-card-sleigh-runner');
+    const pathEl = document.getElementById('family-sleigh-route-path');
+    if (sleighCardTimer) clearInterval(sleighCardTimer);
+    let p = 0;
+    const totalLen = pathEl ? pathEl.getTotalLength() : 0;
+    const milestones = [
+      { t: 0.22, id: 'fam-ms-1' },
+      { t: 0.56, id: 'fam-ms-2' },
+      { t: 0.88, id: 'fam-ms-3' }
+    ];
+    sleighCardTimer = setInterval(() => {
+      p += 0.013;
+      if (pathEl && totalLen > 0) {
+        const pt = pathEl.getPointAtLength(Math.min(1, p) * totalLen);
+        runner.style.left = (pt.x / 400) * 100 + '%';
+        runner.style.top = (pt.y / 500) * 100 + '%';
+      }
+      milestones.forEach(m => {
+        if (p >= m.t) {
+          const el = document.getElementById(m.id);
+          if (el && !el.classList.contains('revealed')) {
+            el.classList.add('revealed');
+            playLockClick(true);
+          }
+        }
+      });
+      if (p >= 1) {
+        clearInterval(sleighCardTimer);
+        sleighCardTimer = null;
+      }
+    }, 55);
+  }
+
   function applySpecialHayangTree() {
     isSpecialLoveTree = true;
     isSecretUnlocked = true;
@@ -3696,6 +3891,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     const overlay = document.getElementById('card-overlay');
     document.getElementById('simple-card-view').classList.add('hidden');
     document.getElementById('special-card-view').classList.add('hidden');
+    document.getElementById('special-card-family-view').classList.add('hidden');
     document.getElementById('special-card-hayang-view').classList.remove('hidden');
     overlay.classList.remove('hidden');
     ['hy-ms-1', 'hy-ms-2', 'hy-ms-3'].forEach(id => {
@@ -3739,6 +3935,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     const overlay = document.getElementById('card-overlay');
     document.getElementById('simple-card-view').classList.add('hidden');
     document.getElementById('special-card-hayang-view').classList.add('hidden');
+    document.getElementById('special-card-family-view').classList.add('hidden');
     document.getElementById('special-card-view').classList.remove('hidden');
     overlay.classList.remove('hidden');
     ['ms-1', 'ms-2', 'ms-3'].forEach(id => {
@@ -3782,9 +3979,10 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     const overlay = document.getElementById('card-overlay');
     document.getElementById('special-card-view').classList.add('hidden');
     document.getElementById('special-card-hayang-view').classList.add('hidden');
+    document.getElementById('special-card-family-view').classList.add('hidden');
     document.getElementById('simple-card-view').classList.remove('hidden');
     document.getElementById('simple-card-text').textContent =
-      `Cảm ơn cậu (${dateStr}) đã ghé thăm cây thông nhỏ này! Chúc cậu một mùa Giáng sinh an lành, ấm áp và thật nhiều niềm vui nha ✨`;
+      `Cảm ơn (${dateStr}) đã ghé thăm cây thông nhỏ này! Chúc một mùa Giáng sinh an lành, ấm áp và thật nhiều niềm vui ✨`;
     overlay.classList.remove('hidden');
   }
 
@@ -3816,6 +4014,12 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
       launchFirework();
       setTimeout(() => launchFirework(), 260);
       playHayangCardAnimation();
+    } else if (FAMILY_SPECIALS[code]) {
+      applySpecialFamilyTree(code);
+      playSFX('santa');
+      launchFirework();
+      setTimeout(() => launchFirework(), 260);
+      playFamilyCardAnimation(code);
     } else if (!silentIfNormal) {
       applySecretLockState();
       playSFX('chime');
@@ -3850,7 +4054,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
           bdayDigits[idx] = (bdayDigits[idx] + delta + 10) % 10;
           syncAllDialsUI();
           const curCode = bdayDigits.join('');
-          if (curCode === SPECIAL_BDAY || HAYANG_BDAYS.includes(curCode)) {
+          if (curCode === SPECIAL_BDAY || HAYANG_BDAYS.includes(curCode) || FAMILY_SPECIALS[curCode]) {
             confirmBirthday(false);
           } else {
             playLockClick(false);
@@ -3878,6 +4082,8 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
   document.getElementById('btn-replay-card').addEventListener('click', playSpecialCardAnimation);
   document.getElementById('btn-enter-hayang-tree').addEventListener('click', () => document.getElementById('card-overlay').classList.add('hidden'));
   document.getElementById('btn-replay-hayang-card').addEventListener('click', playHayangCardAnimation);
+  document.getElementById('btn-enter-family-tree').addEventListener('click', () => document.getElementById('card-overlay').classList.add('hidden'));
+  document.getElementById('btn-replay-family-card').addEventListener('click', () => playFamilyCardAnimation(currentFamilyKey));
 
   // Click top-left tree title card to rename tree directly
   document.getElementById('tree-title-card').addEventListener('click', () => {
@@ -3894,7 +4100,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     currentUserName = rawName || 'Khách';
     document.getElementById('loader-overlay').classList.add('hidden-loader');
     const code = bdayDigits.join('');
-    if (code === SPECIAL_BDAY || HAYANG_BDAYS.includes(code)) {
+    if (code === SPECIAL_BDAY || HAYANG_BDAYS.includes(code) || FAMILY_SPECIALS[code]) {
       confirmBirthday(false);
     } else if (code !== '01012008') {
       confirmBirthday(false);
@@ -4474,20 +4680,29 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     '— Từ Gnaig ✨ —': ['— From Gnaig ✨ —', '— Gnaig 드림 ✨ —', '— 来自 Gnaig ✨ —'],
     'Khám phá Full Tier 🎁': ['Explore Full Tier 🎁', '풀 티어 둘러보기 🎁', '探索完整版 🎁'],
 
-    // Special Card: Thảo Nguyên
-    '💖 Gửi Thảo Nguyên': ['💖 For Thao Nguyen', '💖 타오응우옌에게', '💖 致 Thảo Nguyên'],
+    // Special Card: Thảo Nguyên (restored)
     'Món quà nhỏ thôi, mong chiiu vui': ['Just a small gift, hope it makes you smile', '작은 선물이지만 기뻐해 주길 바랄게요', '一份小礼物，希望你开心'],
     'Học chăm nhớ giữ sức khỏe nha <3': ['Study hard and take good care of your health <3', '열심히 공부하면서도 건강 꼭 챙겨요 <3', '认真学习也要照顾好身体呀 <3'],
     'Em custom riêng cái này cho voiu đó': ['I custom-made this just for you', '당신만을 위해 직접 커스텀했어요', '这是我专门为你定制的'],
-    '↺ Xem lại': ['↺ Replay', '↺ 다시 보기', '↺ 重播'],
     '💖 Mở cây thông của voiu': ['💖 Open Your Tree', '💖 당신의 트리 열기', '💖 打开专属圣诞树'],
+    // Special Card: Hayang (restored)
+    'Món quà nhỏ thôi, mong Hayang vui': ['Just a small gift, hope Hayang enjoys it', '작은 선물이지만 하양이 기뻐하길 바라요', '一份小礼物，希望 Hayang 喜欢'],
+    'Em custom riêng cái này cho Hayang đó': ['I custom-made this especially for Hayang', '하양만을 위해 직접 커스텀했어요', '这是我专门为 Hayang 定制的'],
+    '💖 Mở cây thông của Hayang': ['💖 Open Hayang’s Tree', '💖 하양의 트리 열기', '💖 打开 Hayang 的圣诞树'],
+    // Special Card: Thảo Nguyên
+    '💖 Gửi Thảo Nguyên': ['💖 For Thao Nguyen', '💖 타오응우옌에게', '💖 致 Thảo Nguyên'],
+    'Món quà nhỏ thôi, mong luôn vui vẻ': ['Just a small gift, hope it makes you smile', '작은 선물이지만 기뻐해 주길 바랄게요', '一份小礼物，希望你开心'],
+    'Nhớ giữ gìn sức khỏe thật tốt nha <3': ['Remember to take good care of your health <3', '건강 꼭 잘 챙기세요 <3', '记得照顾好身体呀 <3'],
+    'Chúc một mùa Giáng sinh an lành và ấm áp': ['I custom-made this just for you', '당신만을 위해 직접 커스텀했어요', '这是我专门为你定制的'],
+    '↺ Xem lại': ['↺ Replay', '↺ 다시 보기', '↺ 重播'],
+    '💖 Mở cây thông Giáng sinh': ['💖 Open Your Tree', '💖 당신의 트리 열기', '💖 打开专属圣诞树'],
 
     // Special Card: Hayang
     '💖 Gửi Hayang': ['💖 For Hayang', '💖 하양에게', '💖 致 Hayang'],
-    'Món quà nhỏ thôi, mong Hayang vui': ['Just a small gift, hope Hayang enjoys it', '작은 선물이지만 하양이 기뻐하길 바라요', '一份小礼物，希望 Hayang 喜欢'],
+    'Món quà nhỏ thôi, mong luôn vui vẻ': ['Just a small gift, hope Hayang enjoys it', '작은 선물이지만 하양이 기뻐하길 바라요', '一份小礼物，希望 Hayang 喜欢'],
     'Làm việc chăm nhớ giữ sức khỏe nha <3': ['Work hard and take good care of your health <3', '열심히 일하면서도 건강 꼭 챙겨요 <3', '努力工作的同时也要注意身体呀 <3'],
-    'Em custom riêng cái này cho Hayang đó': ['I custom-made this especially for Hayang', '하양만을 위해 직접 커스텀했어요', '这是我专门为 Hayang 定制的'],
-    '💖 Mở cây thông của Hayang': ['💖 Open Hayang’s Tree', '💖 하양의 트리 열기', '💖 打开 Hayang 的圣诞树'],
+    'Chúc một mùa Giáng sinh an lành và ấm áp': ['I custom-made this especially for Hayang', '하양만을 위해 직접 커스텀했어요', '这是我专门为 Hayang 定制的'],
+    '💖 Mở cây thông Giáng sinh': ['💖 Open Hayang’s Tree', '💖 하양의 트리 열기', '💖 打开 Hayang 的圣诞树'],
 
     // Special Wishes: Hayang (inside tree)
     'Cây thông của Hayang 💖': ['Hayang’s Christmas Tree 💖', '하양의 크리스마스 트리 💖', 'Hayang 的圣诞树 💖'],
@@ -4498,6 +4713,31 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     'Mong sang năm mới Hayang luôn vui vẻ, bình an, muốn gì được nấy, bớt suy nghĩ nhiều lại nha.': ['Wishing Hayang a peaceful new year with everything you wish for, and less overthinking.', '새해에는 하양이 늘 평안하고 바라는 일 다 이루어지며 걱정 줄어드는 한 해 되길 바라요.', '希望新的一年 Hayang 平安喜乐、心想事成，少一点烦恼。'],
     'Cảm ơn Hayang đã là một điều thật đặc biệt trong những ngày bình thường nhất của em ✨': ['Thank you Hayang for being something truly special in my most ordinary days ✨', '평범한 날들 속에서 하양이 정말 특별한 존재가 되어줘서 고마워요 ✨', '谢谢 Hayang 成为我最平凡日子里最特别的存在 ✨'],
     'Noel năm nay hay nhiều năm sau nữa, mong Hayang vẫn luôn thấy ấm áp như bây giờ 🥰': ['This Christmas and many years to come, may Hayang always feel as warm as right now 🥰', '올해 크리스마스도 앞으로의 많은 날도, 하양이 지금처럼 늘 따뜻하길 바라요 🥰', '今年圣诞以及未来的许多年，愿 Hayang 永远像现在这样温暖 🥰'],
+
+    // Family Cards: Mẹ Oanh, Bố, Minh Anh
+    '💐 Gửi Mẹ Oanh': ['💐 For Mom (Oanh)', '💐 엄마(오안)에게', '💐 致妈妈 Oanh'],
+    'Cây thông của Mẹ Oanh 💐': ['Mom Oanh’s Christmas Tree 💐', '엄마(오안)의 크리스마스 트리 💐', '妈妈 Oanh 的圣诞树 💐'],
+    'Giáng sinh an lành nha Mẹ — cảm ơn Mẹ đã luôn yêu thương và chăm sóc gia đình mình ✨': ['Merry Christmas Mom — thank you for always loving and caring for our family ✨', '메리 크리스마스 엄마 — 늘 가족을 사랑하고 챙겨주셔서 감사합니다 ✨', '圣诞快乐妈妈 — 谢谢您一直以来的爱与照顾 ✨'],
+    '💐 Mở cây thông của Mẹ': ['💐 Open Mom’s Tree', '💐 엄마의 트리 열기', '💐 打开妈妈的圣诞树'],
+    'Món quà nhỏ thôi, mong luôn mỉm cười thật tươi': ['A small handmade gift, hoping Mom always smiles brightly', '제가 직접 만든 작은 선물이에요, 엄마가 늘 환하게 웃으시길 바라요', '一份我亲手做的小礼物，愿妈妈永远笑得灿烂'],
+    'Nhớ giữ gìn sức khỏe, nghỉ ngơi nhiều hơn nha': ['Please take good care of your health and rest more, Mom', '엄마, 건강 꼭 챙기시고 더 많이 쉬세요', '妈妈记得保重身体、多休息呀'],
+    'Chúc một mùa Giáng sinh thật ấm áp và bình an': ['Thank you Mom for always being the warmest pillar of our home', '항상 우리 가족의 가장 따뜻한 버팀목이 되어주셔서 감사해요', '谢谢妈妈永远是家里最温暖的依靠'],
+
+    '🌟 Gửi Bố': ['🌟 For Dad', '🌟 아빠에게', '🌟 致爸爸'],
+    'Cây thông của Bố 🌟': ['Dad’s Christmas Tree 🌟', '아빠의 크리스마스 트리 🌟', '爸爸的圣诞树 🌟'],
+    'Giáng sinh an lành nha Bố — cảm ơn Bố đã luôn là trụ cột vững chắc của gia đình mình ✨': ['Merry Christmas Dad — thank you for always being the strong pillar of our family ✨', '메리 크리스마스 아빠 — 늘 가족의 든든한 기둥이 되어주셔서 감사합니다 ✨', '圣诞快乐爸爸 — 谢谢您一直是家里最坚实的支柱 ✨'],
+    '🌟 Mở cây thông của Bố': ['🌟 Open Dad’s Tree', '🌟 아빠의 트리 열기', '🌟 打开爸爸的圣诞树'],
+    'Món quà nhỏ thôi, chúc luôn vui khỏe và bình an': ['A small handmade gift, wishing Dad health, joy, and peace', '제가 직접 만든 작은 선물이에요, 아빠의 건강과 평안을 빌어요', '一份我亲手做的小礼物，祝爸爸健康平安'],
+    'Công việc bận rộn cũng nhớ giữ gìn sức khỏe nha': ['Even when work is busy, please take good care of your health, Dad', '일이 바쁘셔도 건강 꼭 챙기세요, 아빠', '工作再忙，爸爸也要注意身体呀'],
+    'Chúc một mùa Giáng sinh an lành và thật nhiều niềm vui': ['Thank you Dad for quietly caring for and protecting our whole family', '항상 묵묵히 가족을 걱정하고 지켜주셔서 감사해요, 아빠', '谢谢爸爸一直默默关心和守护着全家'],
+
+    '🎀 Gửi Minh Anh': ['🎀 For Minh Anh', '🎀 여동생 민아잉에게', '🎀 致妹妹 Minh Anh'],
+    'Cây thông của Minh Anh 🎀': ['Minh Anh’s Christmas Tree 🎀', '민아잉의 크리스마스 트리 🎀', 'Minh Anh 的圣诞树 🎀'],
+    'Giáng sinh vui vẻ nha Minh Anh — chúc em gái luôn chăm ngoan, học giỏi và cười thật tươi ✨': ['Merry Christmas Minh Anh — wishing you good grades, happiness, and bright smiles ✨', '메리 크리스마스 민아잉 — 늘 착하고 공부도 잘하고 환하게 웃길 바라요 ✨', '圣诞快乐 Minh Anh — 祝妹妹乖巧聪明、天天开心 ✨'],
+    '🎀 Mở cây thông của Minh Anh': ['🎀 Open Minh Anh’s Tree', '🎀 민아잉의 트리 열기', '🎀 打开 Minh Anh 的圣诞树'],
+    'Món quà Noel nhỏ gửi tặng dịp Giáng sinh': ['A special handmade Christmas gift made just for you, Minh Anh', '오빠가 민아잉만을 위해 직접 만든 크리스마스 선물이에요', '哥哥专门为 Minh Anh 亲手做的圣诞礼物'],
+    'Chúc luôn vui vẻ, may mắn và nhiều sức khỏe': ['Study well, stay sweet, and always be happy, little sis', '공부 잘하고 착하고 늘 행복해야 해, 동생아', '学习进步、乖巧懂事，每天都开开心心'],
+    'Chúc một mùa Giáng sinh ngập tràn niềm vui và kẹo ngọt': ['Wishing Minh Anh a Christmas full of joy and sweet treats', '민아잉에게 기쁨과 달콤한 사탕이 가득한 크리스마스 되길', '祝 Minh Anh 圣诞节充满欢乐与甜美糖果'],
 
     // Code & Share Modals
     '🔑 Nhập mã cây thông': ['🔑 Enter Tree Code', '🔑 트리 코드 입력', '🔑 输入圣诞树代码'],
@@ -4538,7 +4778,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
         : `${m[1]} 条祝福 • 拖动旋转`;
       return raw.replace(trimmed, fmt);
     }
-    if ((m = trimmed.match(/^Cảm ơn cậu \(([^)]+)\) đã ghé thăm cây thông nhỏ này! Chúc cậu một mùa Giáng sinh an lành, ấm áp và thật nhiều niềm vui nha ✨$/))) {
+    if ((m = trimmed.match(/^Cảm ơn \(([^)]+)\) đã ghé thăm cây thông nhỏ này! Chúc một mùa Giáng sinh an lành, ấm áp và thật nhiều niềm vui ✨$/))) {
       const fmt = lang === 'en'
         ? `Thank you (${m[1]}) for visiting this little Christmas tree! Wishing you a peaceful, warm, and joyful Christmas ✨`
         : lang === 'ko'
