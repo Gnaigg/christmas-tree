@@ -959,6 +959,17 @@
       </div>
     </div>
 
+    <!-- Language Switcher inside Settings -->
+    <div>
+      <label class="text-[11px] uppercase tracking-wider text-slate-300 font-semibold block mb-1.5">Ngôn ngữ</label>
+      <div class="grid grid-cols-4 gap-1" id="panel-lang-switcher">
+        <button type="button" data-lang="vi" class="lang-btn px-1.5 py-1 text-[10px] font-bold bg-amber-500/85 text-slate-950 transition">VI</button>
+        <button type="button" data-lang="en" class="lang-btn px-1.5 py-1 text-[10px] font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition">EN</button>
+        <button type="button" data-lang="ko" class="lang-btn px-1.5 py-1 text-[10px] font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition">KO</button>
+        <button type="button" data-lang="zh" class="lang-btn px-1.5 py-1 text-[10px] font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition">ZH</button>
+      </div>
+    </div>
+
     <!-- Themes -->
     <div>
       <label class="text-[11px] uppercase tracking-wider text-slate-300 font-semibold block mb-1.5">Chủ đề cảnh quan</label>
@@ -4306,128 +4317,357 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
   }
 
   // ==================== LANGUAGE SWITCHER (VI / EN / KO / ZH) ====================
-  const I18N = {
-    vi: {
-      heading: 'Giáng Sinh An Lành 3D',
-      namePh: 'Nhập tên của bạn...',
-      enter: 'Vào xem ✨',
-      bdayNote: 'hãy điền thật để nhận thiệp nhé, biết đâu cậu là người đặc biệt của tôi',
-      codeTitle: '🔑 MỞ CÂY THÔNG BẰNG MÃ 4 SỐ',
-      openBtn: 'MỞ',
-      topCode: 'Nhập mã',
-      music: 'Nhạc',
-      share: 'Tạo & Chia sẻ',
-      settings: 'Tùy chỉnh',
-      addWish: 'Treo lời chúc',
-      decor: 'Trang trí',
-      events: 'Sự kiện',
-      wishes: 'Lời chúc',
-      fireworks: 'Pháo hoa',
-      shake: 'Rung cây',
-      light: 'Đổi đèn',
-      createNew: 'Tạo cây mới',
-      genCode: 'Save & Tạo mã 4 số mới'
-    },
-    en: {
-      heading: 'Merry Christmas 3D',
-      namePh: 'Enter your name...',
-      enter: 'Enter ✨',
-      bdayNote: 'Enter your real birthday to get a card — maybe you are my special one',
-      codeTitle: '🔑 OPEN TREE WITH 4-DIGIT CODE',
-      openBtn: 'OPEN',
-      topCode: 'Code',
-      music: 'Music',
-      share: 'Create & Share',
-      settings: 'Settings',
-      addWish: 'Add Wish',
-      decor: 'Decor',
-      events: 'Events',
-      wishes: 'Wishes',
-      fireworks: 'Fireworks',
-      shake: 'Shake',
-      light: 'Lights',
-      createNew: 'New Tree',
-      genCode: 'Save & New 4-Digit Code'
-    },
-    ko: {
-      heading: '메리 크리스마스 3D',
-      namePh: '이름을 입력하세요...',
-      enter: '입장 ✨',
-      bdayNote: '카드를 받으려면 실제 생일을 입력해 주세요 — 혹시 특별한 사람일지도 몰라요',
-      codeTitle: '🔑 4자리 코드로 트리 열기',
-      openBtn: '열기',
-      topCode: '코드',
-      music: '음악',
-      share: '만들기 & 공유',
-      settings: '설정',
-      addWish: '소원 걸기',
-      decor: '장식',
-      events: '이벤트',
-      wishes: '소원들',
-      fireworks: '불꽃놀이',
-      shake: '흔들기',
-      light: '조명',
-      createNew: '새 트리 만들기',
-      genCode: '저장 & 4자리 코드 생성'
-    },
-    zh: {
-      heading: '圣诞快乐 3D',
-      namePh: '请输入你的名字...',
-      enter: '进入 ✨',
-      bdayNote: '请填写真实生日领取贺卡，说不定你就是我特别的人',
-      codeTitle: '🔑 输入4位代码打开圣诞树',
-      openBtn: '打开',
-      topCode: '代码',
-      music: '音乐',
-      share: '创建 & 分享',
-      settings: '设置',
-      addWish: '挂上祝福',
-      decor: '装饰',
-      events: '活动',
-      wishes: '祝福',
-      fireworks: '烟花',
-      shake: '摇树',
-      light: '灯光',
-      createNew: '创建新树',
-      genCode: '保存 & 生成4位代码'
-    }
+  let currentLang = 'vi';
+
+  // Full dictionary: exact Vietnamese string -> [EN, KO, ZH]
+  const TR_MAP = {
+    // Document & Welcome
+    'Cây Thông 3D Siêu Thực — Giáng Sinh An Lành': ['Hyper-Realistic 3D Christmas Tree — Merry Christmas', '초실감 3D 크리스마스 트리 — 메리 크리스마스', '超写实 3D 圣诞树 — 圣诞快乐'],
+    'Giáng Sinh An Lành 3D': ['Merry Christmas 3D', '메리 크리스마스 3D', '圣诞快乐 3D'],
+    'Đang dựng cây thông 3D, lá kim & bầu trời sao...': ['Building 3D tree, needles & starry sky...', '3D 트리, 솔잎 및 별하늘 생성 중...', '正在构建 3D 圣诞树、松针与星空...'],
+    'Hoàn tất cành lá kim, người tuyết & bầu trời sao...': ['Finishing branches, snowman & starry sky...', '솔잎 가지, 눈사람 및 별하늘 완성 중...', '正在完成树枝、雪人与星空...'],
+    'Nhập tên của bạn...': ['Enter your name...', '이름을 입력하세요...', '请输入你的名字...'],
+    'Vào xem ✨': ['Enter ✨', '입장 ✨', '进入 ✨'],
+    'hãy điền thật để nhận thiệp nhé, biết đâu cậu là người đặc biệt của tôi': ['Enter your real birthday to get a card — maybe you are my special one', '카드를 받으려면 실제 생일을 입력해 주세요 — 혹시 특별한 사람일지도 몰라요', '请填写真实生日领取贺卡，说不定你就是我特别的人'],
+    '🔑 MỞ CÂY THÔNG BẰNG MÃ 4 SỐ': ['🔑 OPEN TREE WITH 4-DIGIT CODE', '🔑 4자리 코드로 트리 열기', '🔑 输入4位代码打开圣诞树'],
+    'VD: 4821': ['e.g. 4821', '예: 4821', '例: 4821'],
+    'MỞ': ['OPEN', '열기', '打开'],
+
+    // Header & HUD
+    'Cây Thông 3D Siêu Thực': ['3D Christmas Tree', '3D 크리스마스 트리', '3D 圣诞树'],
+    'Normal Tier': ['Normal Tier', '일반 티어', '普通版'],
+    'Full Tier ✓': ['Full Tier ✓', '풀 티어 ✓', '完整版 ✓'],
+    'Nhập mã': ['Code', '코드', '代码'],
+    'Nhập mã mở cây đặc biệt': ['Enter code to open special tree', '특별 트리를 열려면 코드 입력', '输入代码打开专属圣诞树'],
+    'Nhạc': ['Music', '음악', '音乐'],
+    'Playing': ['Playing', '재생 중', '播放中'],
+    'Phát / Tắt nhạc Giáng sinh': ['Play / Pause Christmas music', '크리스마스 음악 재생/정지', '播放 / 暂停圣诞音乐'],
+    'Chụp ảnh cây thông': ['Take tree snapshot', '트리 사진 찍기', '拍摄圣诞树照片'],
+    'Tạo & Chia sẻ': ['Create & Share', '만들기 & 공유', '创建 & 分享'],
+    'Tạo cây riêng & Chia sẻ': ['Create your tree & Share', '나만의 트리 만들기 & 공유', '创建专属树 & 分享'],
+    'Tùy chỉnh': ['Settings', '설정', '设置'],
+    'Mở bảng điều khiển': ['Open control panel', '설정 패널 열기', '打开控制面板'],
+    '✨ Chạm hoặc thả trực tiếp lên tán cây thông': ['✨ Tap or drop directly onto the tree', '✨ 트리 가지 위에 직접 터치하거나 놓으세요', '✨ 点击或直接拖放到圣诞树上'],
+    'Hủy': ['Cancel', '취소', '取消'],
+    'Di chuyển:': ['Move:', '이동:', '移动:'],
+    'hoặc': ['or', '또는', '或'],
+    '↩ Về cây thông': ['↩ Back to Tree', '↩ 트리로 돌아가기', '↩ 返回圣诞树'],
+    'Kéo để xoay': ['Drag to rotate', '드래그해서 회전', '拖动旋转'],
+
+    // Control Panel
+    '✨ Tùy chỉnh không gian': ['✨ Scene Settings', '✨ 공간 설정', '✨ 场景设置'],
+    'Chế độ thường': ['Normal Mode', '일반 모드', '普通模式'],
+    'Ngôn ngữ': ['Language', '언어', '语言'],
+    'Chủ đề cảnh quan': ['Landscape Theme', '배경 테마', '场景主题'],
+    '🌌 Đêm sao': ['🌌 Starry Night', '🌌 별빛 밤', '🌌 星空之夜'],
+    '🔥 Lò sưởi ấm': ['🔥 Cozy Hearth', '🔥 따뜻한 벽난로', '🔥 温暖壁炉'],
+    '❄️ Băng giá': ['❄️ Frosty Ice', '❄️ 얼음 왕국', '❄️ 冰雪奇缘'],
+    '🍬 Kẹo ngọt': ['🍬 Sweet Candy', '🍬 달콤한 캔디', '🍬 甜蜜糖果'],
+    'Chế độ đèn nháy': ['Light Mode', '조명 모드', '灯光模式'],
+    '💡 Vàng ấm': ['💡 Warm Gold', '💡 따뜻한 골드', '💡 暖金灯光'],
+    '🌈 Cầu vồng': ['🌈 Rainbow', '🌈 무지개', '🌈 彩虹流光'],
+    '🌊 Sóng chạy': ['🌊 Wave', '🌊 웨이브', '🌊 波浪闪烁'],
+    '🌙 Tắt đèn': ['🌙 Lights Off', '🌙 조명 끄기', '🌙 关闭灯光'],
+    '❄️ Tốc độ tuyết rơi': ['❄️ Snow Speed', '❄️ 눈 내리는 속도', '❄️ 降雪速度'],
+    '🌨️ Độ dày mưa tuyết': ['🌨️ Snow Density', '🌨️ 눈 내리는 양', '🌨️ 降雪密度'],
+    '⭐ Độ sáng bầu trời sao': ['⭐ Star Brightness', '⭐ 별 밝기', '⭐ 星空亮度'],
+    '** Tính năng bí mật': ['** Secret Features', '** 비밀 기능', '** 隐藏功能'],
+    '✨ Cường độ Bloom HDR': ['✨ HDR Bloom Strength', '✨ HDR 블룸 강도', '✨ HDR 辉光强度'],
+    '🌌 Cực quang nhẹ': ['🌌 Soft Aurora', '🌌 은은한 오로라', '🌌 柔和极光'],
+    'BẬT': ['ON', '켜짐', '开启'],
+    'TẮT': ['OFF', '꺼짐', '关闭'],
+    '🛠️ Khu làm việc Developer (Gnaig)': ['🛠️ Developer Zone (Gnaig)', '🛠️ 개발자 존 (Gnaig)', '🛠️ 开发者空间 (Gnaig)'],
+    '🔄 Tốc độ xoay tự động': ['🔄 Auto-Rotate Speed', '🔄 자동 회전 속도', '🔄 自动旋转速度'],
+    '🎀 Dây kim tuyến': ['🎀 Tinsel Garland', '🎀 틴셀 가랜드', '🎀 彩带装饰'],
+    'Góc quay Camera': ['Camera View', '카메라 시점', '镜头视角'],
+    'Toàn cảnh': ['Overview', '전체 보기', '全景'],
+    'Đỉnh sao': ['Star Top', '꼭대기 별', '树顶星星'],
+    'Gốc & Quà': ['Base & Gifts', '트리 아래 선물', '树底礼物'],
+    '🎼 Hộp nhạc Giáng sinh': ['🎼 Christmas Music Box', '🎼 크리스마스 오르골', '🎼 圣诞音乐盒'],
+    'SFX: Bật': ['SFX: On', '효과음: 켜짐', '音效: 开'],
+    'SFX: Tắt': ['SFX: Off', '효과음: 꺼짐', '音效: 关'],
+    'Jingle Bells (Nhộn nhịp)': ['Jingle Bells (Upbeat)', '징글벨 (신나는)', '铃儿响叮当 (欢快)'],
+    'Silent Night (Êm dịu)': ['Silent Night (Gentle)', '고요한 밤 (부드러운)', '平安夜 (轻柔)'],
+    'Âm lượng': ['Volume', '볼륨', '音量'],
+
+    // Decor Panel
+    '🎨 Trang trí kéo thả': ['🎨 Drag & Drop Decor', '🎨 드래그 앤 드롭 장식', '🎨 拖放装饰'],
+    'Kéo thả': ['Drag & drop', '드래그 앤 드롭으로', '拖放'],
+    'vật trang trí từ đây thẳng lên tán cây thông (hoặc chạm chọn rồi chạm lên cây).': ['ornaments from here straight onto the tree (or tap to pick, then tap the tree).', '장식을 여기서 트리 위로 바로 놓으세요 (또는 선택 후 트리 터치).', '装饰物到圣诞树上（或点击选中后再点击树面）。'],
+    'Màu:': ['Color:', '색상:', '颜色:'],
+    'Quả châu': ['Bauble', '오너먼트 볼', '彩球'],
+    'Ngôi sao': ['Star', '별', '星星'],
+    'Trái tim': ['Heart', '하트', '爱心'],
+    'Kẹo gậy': ['Candy Cane', '지팡이 사탕', '拐杖糖'],
+    'Chuông vàng': ['Golden Bell', '황금 종', '金铃铛'],
+    'Quả thông': ['Pinecone', '솔방울', '松果'],
+    'Hoa tuyết': ['Snowflake', '눈송이', '雪花'],
+    'Pha lê': ['Crystal', '크리스탈', '水晶'],
+    'Khung ảnh': ['Photo Frame', '액자', '相框'],
+    '+ Treo lời chúc & ảnh kỷ niệm': ['+ Hang Wish & Photo', '+ 소원 & 사진 걸기', '+ 挂上祝福与照片'],
+    'Các vật có nhãn bí mật (**) sẽ mở khóa khi nhập tên': ['Secret items (**) unlock after entering your birthday or name', '비밀 아이템(**)은 생일/이름을 입력하면 열립니다', '隐藏饰品(**)将在输入生日或名字后解锁'],
+
+    // Events Panel
+    '🦌 Sự kiện Giáng sinh **': ['🦌 Christmas Events **', '🦌 크리스마스 이벤트 **', '🦌 圣诞活动 **'],
+    'Xe tuần lộc thả quà': ['Reindeer Sleigh Gift Drop', '루돌프 썰매 선물 투하', '驯鹿雪橇空投礼物'],
+    'Bay ngang bầu trời, thả thùng quà có dù — chạm vào hộp quà để mở 1 trong 10 lời chúc ngẫu nhiên!': ['Flies across the sky and drops a parachuting gift box — tap it to open 1 of 10 random wishes!', '하늘을 날며 낙하산 선물을 떨어뜨려요 — 상자를 눌러 10가지 랜덤 소원 중 하나를 열어보세요!', '飞过夜空并空投降落伞礼盒——点击礼盒解锁 10 条随机祝福之一！'],
+    '🦌 Gọi xe tuần lộc ngay!': ['🦌 Call Reindeer Sleigh!', '🦌 루돌프 썰매 부르기!', '🦌 召唤驯鹿雪橇！'],
+    'Mưa sao băng': ['Meteor Shower', '유성우', '流星雨'],
+    'Đại tiệc pháo hoa': ['Firework Show', '불꽃축제', '烟花盛宴'],
+    '💡 Đã soạn sẵn 10 lời chúc bí mật': ['💡 10 secret wishes prepared', '💡 비밀 소원 10개가 준비되어 있어요', '💡 已准备 10 条神秘祝福'],
+    'Mỗi lần xe tuần lộc bay qua sẽ thả một thùng quà xuống gần gốc cây kèm cột sáng vàng dễ nhìn.': ['Each time the sleigh flies by, it drops a gift near the tree base with a golden light beam.', '썰매가 지나갈 때마다 황금빛 기둥과 함께 트리 아래에 선물을 떨어뜨려요.', '每次雪橇飞过都会在树底空投礼盒，并伴有醒目的金色光柱。'],
+
+    // Wish Wall
+    '💌 Tường lời chúc (': ['💌 Wish Wall (', '💌 소원 벽 (', '💌 祝福墙 ('],
+    'Chạm vào một lời chúc để camera bay thẳng tới vật trang trí đó trên cây.': ['Tap any wish to fly the camera right to its ornament on the tree.', '소원을 누르면 카메라가 트리의 해당 장식으로 바로 이동해요.', '点击任意祝福，镜头将飞向树上对应的装饰物。'],
+    '+ Treo lời chúc & ảnh': ['+ Add Wish & Photo', '+ 소원 & 사진 추가', '+ 添加祝福与照片'],
+
+    // Zoom & Bottom Nav
+    'Phóng to (+)': ['Zoom In (+)', '확대 (+)', '放大 (+)'],
+    'Thu nhỏ (-)': ['Zoom Out (-)', '축소 (-)', '缩小 (-)'],
+    'Đặt lại góc nhìn (0)': ['Reset View (0)', '시점 초기화 (0)', '重置视角 (0)'],
+    'Treo lời chúc': ['Add Wish', '소원 걸기', '挂上祝福'],
+    'Trang trí': ['Decor', '장식', '装饰'],
+    'Sự kiện': ['Events', '이벤트', '活动'],
+    'Lời chúc': ['Wishes', '소원들', '祝福'],
+    'Pháo hoa': ['Fireworks', '불꽃놀이', '烟花'],
+    'Rung cây': ['Shake', '흔들기', '摇树'],
+    'Đổi đèn': ['Lights', '조명', '灯光'],
+
+    // Wish Modal
+    '🎁 Treo lời chúc & ảnh lên cây': ['🎁 Hang Wish & Photo on Tree', '🎁 트리에 소원 & 사진 걸기', '🎁 在树上挂祝福与照片'],
+    'Tên của bạn': ['Your Name', '이름', '你的名字'],
+    'Ví dụ: Thảo Nguyên, Minh Anh...': ['e.g. Hayang, Alex...', '예: 하양, 민수...', '例: 小明、林林...'],
+    'Lời chúc Giáng sinh / Năm mới': ['Christmas / New Year Wish', '크리스마스 / 새해 소원', '圣诞 / 新年祝福'],
+    'Chúc mọi người một mùa Giáng sinh an lành, ấm áp và tràn đầy niềm vui!': ['Wishing everyone a peaceful, warm, and joyful Christmas!', '모두 평화롭고 따뜻하며 행복한 크리스마스 보내세요!', '祝大家度过一个平安、温暖、充满喜悦的圣诞节！'],
+    '📷 Đính kèm ảnh kỷ niệm (tùy chọn)': ['📷 Attach Memory Photo (optional)', '📷 추억 사진 첨부 (선택)', '📷 添加纪念照片（可选）'],
+    'Xóa ảnh': ['Remove', '삭제', '移除照片'],
+    'Chọn ảnh từ máy (tự nén nhẹ để lưu)': ['Choose photo from device (auto-compressed)', '기기에서 사진 선택 (자동 압축 저장)', '从设备选择照片（自动压缩保存）'],
+    'Kiểu vật trang trí': ['Ornament Style', '장식 모양', '装饰样式'],
+    '🔴 Quả châu': ['🔴 Bauble', '🔴 오너먼트 볼', '🔴 彩球'],
+    '⭐ Ngôi sao': ['⭐ Star', '⭐ 별', '⭐ 星星'],
+    '❤️ Trái tim': ['❤️ Heart', '❤️ 하트', '❤️ 爱心'],
+    '💎 Pha lê': ['💎 Crystal', '💎 크리스탈', '💎 水晶'],
+    '🍬 Kẹo gậy': ['🍬 Candy Cane', '🍬 지팡이 사탕', '🍬 拐杖糖'],
+    '🔔 Chuông vàng': ['🔔 Golden Bell', '🔔 황금 종', '🔔 金铃铛'],
+    '🌲 Quả thông': ['🌲 Pinecone', '🌲 솔방울', '🌲 松果'],
+    '❄️ Hoa tuyết': ['❄️ Snowflake', '❄️ 눈송이', '❄️ 雪花'],
+    '🖼️ Khung ảnh': ['🖼️ Photo Frame', '🖼️ 액자', '🖼️ 相框'],
+    'Màu sắc': ['Color', '색상', '颜色'],
+    '👆 Tự chọn chỗ trên cây': ['👆 Pick Spot on Tree', '👆 트리에서 위치 선택', '👆 手动选择位置'],
+    '✨ Treo ngay': ['✨ Hang Now', '✨ 바로 걸기', '✨ 立即挂上'],
+    'Ngày sinh của bạn (DD - MM - YYYY)': ['Your Birthday (DD - MM - YYYY)', '생일 입력 (DD - MM - YYYY)', '你的生日 (DD - MM - YYYY)'],
+    'Chưa xác nhận': ['Unconfirmed', '미확인', '未确认'],
+    '🎁 Xác nhận & nhận thiệp': ['🎁 Confirm & Get Card', '🎁 확인 & 카드 받기', '🎁 确认并领取贺卡'],
+
+    // Detail Modal
+    '❤️ Thả tim (': ['❤️ Like (', '❤️ 좋아요 (', '❤️ 点赞 ('],
+    'Xóa': ['Delete', '삭제', '删除'],
+
+    // Birthday Modal
+    'Mở khóa Full Tier & Nhận thiệp': ['Unlock Full Tier & Get Card', '풀 티어 잠금 해제 & 카드 받기', '解锁完整版并领取贺卡'],
+    'Đóng': ['Close', '닫기', '关闭'],
+    'Nhận thiệp ✨': ['Get Card ✨', '카드 받기 ✨', '领取贺卡 ✨'],
+
+    // Simple Card
+    'Chúc Mừng Giáng Sinh!': ['Merry Christmas!', '메리 크리스마스!', '圣诞快乐！'],
+    '— Từ Gnaig ✨ —': ['— From Gnaig ✨ —', '— Gnaig 드림 ✨ —', '— 来自 Gnaig ✨ —'],
+    'Khám phá Full Tier 🎁': ['Explore Full Tier 🎁', '풀 티어 둘러보기 🎁', '探索完整版 🎁'],
+
+    // Special Card: Thảo Nguyên
+    '💖 Gửi Thảo Nguyên': ['💖 For Thao Nguyen', '💖 타오응우옌에게', '💖 致 Thảo Nguyên'],
+    'Món quà nhỏ thôi, mong chiiu vui': ['Just a small gift, hope it makes you smile', '작은 선물이지만 기뻐해 주길 바랄게요', '一份小礼物，希望你开心'],
+    'Học chăm nhớ giữ sức khỏe nha <3': ['Study hard and take good care of your health <3', '열심히 공부하면서도 건강 꼭 챙겨요 <3', '认真学习也要照顾好身体呀 <3'],
+    'Em custom riêng cái này cho voiu đó': ['I custom-made this just for you', '당신만을 위해 직접 커스텀했어요', '这是我专门为你定制的'],
+    '↺ Xem lại': ['↺ Replay', '↺ 다시 보기', '↺ 重播'],
+    '💖 Mở cây thông của voiu': ['💖 Open Your Tree', '💖 당신의 트리 열기', '💖 打开专属圣诞树'],
+
+    // Special Card: Hayang
+    '💖 Gửi Hayang': ['💖 For Hayang', '💖 하양에게', '💖 致 Hayang'],
+    'Món quà nhỏ thôi, mong Hayang vui': ['Just a small gift, hope Hayang enjoys it', '작은 선물이지만 하양이 기뻐하길 바라요', '一份小礼物，希望 Hayang 喜欢'],
+    'Làm việc chăm nhớ giữ sức khỏe nha <3': ['Work hard and take good care of your health <3', '열심히 일하면서도 건강 꼭 챙겨요 <3', '努力工作的同时也要注意身体呀 <3'],
+    'Em custom riêng cái này cho Hayang đó': ['I custom-made this especially for Hayang', '하양만을 위해 직접 커스텀했어요', '这是我专门为 Hayang 定制的'],
+    '💖 Mở cây thông của Hayang': ['💖 Open Hayang’s Tree', '💖 하양의 트리 열기', '💖 打开 Hayang 的圣诞树'],
+
+    // Special Wishes: Hayang (inside tree)
+    'Cây thông của Hayang 💖': ['Hayang’s Christmas Tree 💖', '하양의 크리스마스 트리 💖', 'Hayang 的圣诞树 💖'],
+    'Giáng sinh an lành nha Hayang — món quà nhỏ em custom riêng cho Hayang đó ✨': ['Merry Christmas Hayang — a small gift custom-made just for you ✨', '메리 크리스마스 하양 — 하양만을 위해 직접 만든 작은 선물이에요 ✨', '圣诞快乐 Hayang — 专门为你定制的小礼物 ✨'],
+    'Giáng sinh năm nay chúc Hayang luôn vui vẻ và hạnh phúc, cảm ơn Hayang đã luôn đồng hành suốt thời gian qua 💖': ['Wishing Hayang joy and happiness this Christmas, thank you for being by my side all this time 💖', '이번 크리스마스에도 하양이 늘 행복하길, 그동안 함께해 줘서 고마워요 💖', '祝 Hayang 今年圣诞快乐幸福，谢谢你一直以来的陪伴 💖'],
+    'Món quà nhỏ thôi nhưng em tự tay custom từng chút cho Hayang đó, mong Hayang nhìn thấy sẽ mỉm cười thật tươi nha!': ['Just a small gift, carefully customized bit by bit for Hayang — hope it brings a bright smile!', '작은 선물이지만 하양을 위해 하나하나 직접 꾸몄어요. 보고 환하게 웃어주면 좋겠어요!', '虽是小礼物，但都是我一点点为 Hayang 定制的，希望你看到会笑得很开心！'],
+    'Dạo này làm việc vất vả rồi, Hayang nhớ ăn uống đầy đủ với ngủ sớm giữ sức khỏe đó nghe chưa <3': ['You’ve been working hard lately — please eat well, sleep early, and take care of your health <3', '요즘 일하느라 고생 많았죠, 밥 잘 챙겨 먹고 일찍 자면서 건강 꼭 챙겨요 <3', '最近工作辛苦了，Hayang 记得按时吃饭、早点休息照顾好身体呀 <3'],
+    'Mong sang năm mới Hayang luôn vui vẻ, bình an, muốn gì được nấy, bớt suy nghĩ nhiều lại nha.': ['Wishing Hayang a peaceful new year with everything you wish for, and less overthinking.', '새해에는 하양이 늘 평안하고 바라는 일 다 이루어지며 걱정 줄어드는 한 해 되길 바라요.', '希望新的一年 Hayang 平安喜乐、心想事成，少一点烦恼。'],
+    'Cảm ơn Hayang đã là một điều thật đặc biệt trong những ngày bình thường nhất của em ✨': ['Thank you Hayang for being something truly special in my most ordinary days ✨', '평범한 날들 속에서 하양이 정말 특별한 존재가 되어줘서 고마워요 ✨', '谢谢 Hayang 成为我最平凡日子里最特别的存在 ✨'],
+    'Noel năm nay hay nhiều năm sau nữa, mong Hayang vẫn luôn thấy ấm áp như bây giờ 🥰': ['This Christmas and many years to come, may Hayang always feel as warm as right now 🥰', '올해 크리스마스도 앞으로의 많은 날도, 하양이 지금처럼 늘 따뜻하길 바라요 🥰', '今年圣诞以及未来的许多年，愿 Hayang 永远像现在这样温暖 🥰'],
+
+    // Code & Share Modals
+    '🔑 Nhập mã cây thông': ['🔑 Enter Tree Code', '🔑 트리 코드 입력', '🔑 输入圣诞树代码'],
+    'Mở cây thông': ['Open Tree', '트리 열기', '打开圣诞树'],
+    '🔗 Tạo & Chia sẻ': ['🔗 Create & Share', '🔗 만들기 & 공유', '🔗 创建 & 分享'],
+    'Tạo cây mới': ['New Tree', '새 트리 만들기', '创建新树'],
+    'Save & Tạo mã 4 số mới': ['Save & New 4-Digit Code', '저장 & 4자리 코드 생성', '保存 & 生成4位代码'],
+    'Mã cây thông của bạn': ['Your Tree Code', '내 트리 코드', '你的圣诞树代码'],
+    'Copy mã': ['Copy Code', '코드 복사', '复制代码'],
+    'Copy link': ['Copy Link', '링크 복사', '复制链接'],
+
+    // Common alerts / toasts
+    '⚠️ Ngày sinh chưa hợp lệ (DD: 01–31, MM: 01–12).': ['⚠️ Invalid birthday (DD: 01–31, MM: 01–12).', '⚠️ 올바르지 않은 생일입니다 (DD: 01–31, MM: 01–12).', '⚠️ 生日格式无效 (DD: 01–31, MM: 01–12)。'],
+    '⚠️ Vui lòng nhập đúng mã 4 chữ số!': ['⚠️ Please enter a valid 4-digit code!', '⚠️ 4자리 숫자를 정확히 입력해 주세요!', '⚠️ 请输入正确的 4 位数字代码！']
   };
 
-  function setLanguage(lang) {
-    const d = I18N[lang] || I18N.vi;
-    try { localStorage.setItem('cay_thong_lang', lang); } catch (e) {}
-    document.querySelectorAll('#lang-switcher .lang-btn').forEach(b => {
-      const active = b.dataset.lang === lang;
-      b.className = active
-        ? 'lang-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/85 text-slate-950 transition'
-        : 'lang-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition';
-    });
-    const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-    setTxt('wl-heading', d.heading);
-    setTxt('btn-enter-scene', d.enter);
-    setTxt('wl-bday-note', d.bdayNote);
-    setTxt('wl-code-title', d.codeTitle);
-    setTxt('btn-open-code-welcome', d.openBtn);
-    const ni = document.getElementById('welcome-name-input'); if (ni) ni.placeholder = d.namePh;
-    const setSpan = (btnId, txt) => {
-      const b = document.getElementById(btnId);
-      if (b && b.children[1]) b.children[1].textContent = txt;
-    };
-    setSpan('btn-open-code-top', d.topCode);
-    setTxt('music-label', musicPlaying ? 'Playing' : d.music);
-    setSpan('btn-share-modal', d.share);
-    setSpan('btn-panel-toggle', d.settings);
-    setSpan('btn-add-wish', d.addWish);
-    setSpan('btn-decor-toggle', d.decor);
-    setSpan('btn-events-toggle', d.events);
-    setSpan('btn-wish-wall', d.wishes);
-    setSpan('btn-fireworks', d.fireworks);
-    setSpan('btn-shake-tree', d.shake);
-    setSpan('btn-quick-light', d.light);
-    setSpan('btn-create-new-tree', d.createNew);
-    setSpan('btn-generate-new-code', d.genCode);
+  const origTextMap = new WeakMap();
+  const origPhMap = new WeakMap();
+  const origTitleMap = new WeakMap();
+  let isTranslating = false;
+
+  function translateString(raw, lang) {
+    if (!raw || lang === 'vi') return raw;
+    const trimmed = raw.trim();
+    if (!trimmed) return raw;
+    const col = lang === 'en' ? 0 : lang === 'ko' ? 1 : 2;
+
+    if (TR_MAP[trimmed]) {
+      const leading = raw.match(/^\s*/)[0];
+      const trailing = raw.match(/\s*$/)[0];
+      return leading + TR_MAP[trimmed][col] + trailing;
+    }
+
+    let m;
+    if ((m = trimmed.match(/^(\d+)\s*lời chúc\s*•\s*Kéo để xoay$/))) {
+      const fmt = lang === 'en' ? `${m[1]} wishes • Drag to rotate`
+        : lang === 'ko' ? `소원 ${m[1]}개 • 드래그해서 회전`
+        : `${m[1]} 条祝福 • 拖动旋转`;
+      return raw.replace(trimmed, fmt);
+    }
+    if ((m = trimmed.match(/^Cảm ơn cậu \(([^)]+)\) đã ghé thăm cây thông nhỏ này! Chúc cậu một mùa Giáng sinh an lành, ấm áp và thật nhiều niềm vui nha ✨$/))) {
+      const fmt = lang === 'en'
+        ? `Thank you (${m[1]}) for visiting this little Christmas tree! Wishing you a peaceful, warm, and joyful Christmas ✨`
+        : lang === 'ko'
+        ? `이 작은 크리스마스 트리에 방문해 줘서 고마워요 (${m[1]})! 평화롭고 따뜻하며 행복한 크리스마스 보내세요 ✨`
+        : `谢谢你（${m[1]}）来到这棵小圣诞树！祝你度过一个平安、温暖又充满喜悦的圣诞节 ✨`;
+      return raw.replace(trimmed, fmt);
+    }
+    if ((m = trimmed.match(/^🎄 Chào mừng (.+)!$/))) {
+      const fmt = lang === 'en' ? `🎄 Welcome ${m[1]}!`
+        : lang === 'ko' ? `🎄 환영합니다, ${m[1]}님!`
+        : `🎄 欢迎 ${m[1]}！`;
+      return raw.replace(trimmed, fmt);
+    }
+    if ((m = trimmed.match(/^✏️ Đã đổi tên cây thành:\s*(.+)$/))) {
+      const fmt = lang === 'en' ? `✏️ Tree renamed to: ${m[1]}`
+        : lang === 'ko' ? `✏️ 트리 이름 변경: ${m[1]}`
+        : `✏️ 圣诞树已重命名为: ${m[1]}`;
+      return raw.replace(trimmed, fmt);
+    }
+    let out = raw;
+    if (out.includes('lời chúc •')) {
+      const r = lang === 'en' ? 'wishes •' : lang === 'ko' ? '소원 •' : '祝福 •';
+      out = out.replace('lời chúc •', r);
+    }
+    if (out.includes('Kéo để xoay')) {
+      const r = lang === 'en' ? 'Drag to rotate' : lang === 'ko' ? '드래그해서 회전' : '拖动旋转';
+      out = out.replace('Kéo để xoay', r);
+    }
+    return out;
   }
-  document.querySelectorAll('#lang-switcher .lang-btn').forEach(btn => {
+
+  function applyTranslationsToRoot(root, lang) {
+    if (!root) return;
+    isTranslating = true;
+    try {
+      if (lang === 'vi') {
+        document.title = 'Cây Thông 3D Siêu Thực — Giáng Sinh An Lành';
+      } else {
+        const t = TR_MAP['Cây Thông 3D Siêu Thực — Giáng Sinh An Lành'];
+        if (t) document.title = t[lang === 'en' ? 0 : lang === 'ko' ? 1 : 2];
+      }
+
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const p = node.parentElement;
+          if (!p) return NodeFilter.FILTER_REJECT;
+          const tag = p.tagName;
+          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG') return NodeFilter.FILTER_REJECT;
+          return node.nodeValue && node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+        }
+      });
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!origTextMap.has(node)) {
+          origTextMap.set(node, node.nodeValue);
+        }
+        const orig = origTextMap.get(node);
+        const next = lang === 'vi' ? orig : translateString(orig, lang);
+        if (node.nodeValue !== next) node.nodeValue = next;
+      }
+
+      const attrEls = root.querySelectorAll ? root.querySelectorAll('[placeholder], [title]') : [];
+      attrEls.forEach(el => {
+        if (el.hasAttribute('placeholder')) {
+          if (!origPhMap.has(el)) origPhMap.set(el, el.getAttribute('placeholder'));
+          const o = origPhMap.get(el);
+          const n = lang === 'vi' ? o : translateString(o, lang);
+          if (el.getAttribute('placeholder') !== n) el.setAttribute('placeholder', n);
+        }
+        if (el.hasAttribute('title')) {
+          if (!origTitleMap.has(el)) origTitleMap.set(el, el.getAttribute('title'));
+          const o = origTitleMap.get(el);
+          const n = lang === 'vi' ? o : translateString(o, lang);
+          if (el.getAttribute('title') !== n) el.setAttribute('title', n);
+        }
+      });
+    } finally {
+      isTranslating = false;
+    }
+  }
+
+  function setLanguage(lang) {
+    if (!['vi', 'en', 'ko', 'zh'].includes(lang)) lang = 'vi';
+    currentLang = lang;
+    try { localStorage.setItem('cay_thong_lang', lang); } catch (e) {}
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('#lang-switcher .lang-btn, #panel-lang-switcher .lang-btn').forEach(b => {
+      const active = b.dataset.lang === lang;
+      const isCompact = b.closest('#panel-lang-switcher');
+      b.className = active
+        ? `lang-btn ${isCompact ? 'px-1.5 py-1 text-[10px]' : 'px-2.5 py-1 text-[11px]'} rounded-full font-bold bg-amber-500/85 text-slate-950 transition`
+        : `lang-btn ${isCompact ? 'px-1.5 py-1 text-[10px]' : 'px-2.5 py-1 text-[11px]'} rounded-full font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition`;
+    });
+
+    applyTranslationsToRoot(document.body, lang);
+  }
+
+  const langObserver = new MutationObserver(mutations => {
+    if (isTranslating || currentLang === 'vi') return;
+    isTranslating = true;
+    try {
+      for (const m of mutations) {
+        if (m.type === 'characterData' && m.target && m.target.nodeType === 3) {
+          const p = m.target.parentElement;
+          if (p && !['SCRIPT', 'STYLE', 'SVG'].includes(p.tagName)) {
+            origTextMap.set(m.target, m.target.nodeValue);
+            const next = translateString(m.target.nodeValue, currentLang);
+            if (m.target.nodeValue !== next) m.target.nodeValue = next;
+          }
+        } else if (m.type === 'childList') {
+          m.addedNodes.forEach(node => {
+            if (node.nodeType === 3 && node.nodeValue.trim()) {
+              origTextMap.set(node, node.nodeValue);
+              const next = translateString(node.nodeValue, currentLang);
+              if (node.nodeValue !== next) node.nodeValue = next;
+            } else if (node.nodeType === 1 && !['SCRIPT', 'STYLE', 'SVG'].includes(node.tagName)) {
+              applyTranslationsToRoot(node, currentLang);
+            }
+          });
+        }
+      }
+    } finally {
+      isTranslating = false;
+    }
+  });
+  langObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+
+  document.querySelectorAll('#lang-switcher .lang-btn, #panel-lang-switcher .lang-btn').forEach(btn => {
     btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
   });
   setLanguage((() => { try { return localStorage.getItem('cay_thong_lang') || 'vi'; } catch (e) { return 'vi'; } })());
