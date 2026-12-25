@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Cây Thông 3D Siêu Thực — Giáng Sinh An Lành</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;500;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script type="importmap">
   {
@@ -174,6 +175,645 @@
     .milestone-item.revealed .mascot-badge {
       animation: mascotPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+
+    /* ═══════════ V11 THEME: KEM · ĐẤT NUNG · CẮT GÓC ═══════════ */
+    :root {
+      --bg: #12100e;
+      --fg: #f4efe6;
+      --mut: #a39a90;
+      --card: #1c1916;
+      --card-deep: #161412;
+      --line: rgba(244, 239, 230, 0.22);
+      --acc: #e4572e;
+      --acc-rgb: 228, 87, 46;
+      --ga: #2e8b57;
+      --gb: #f2b134;
+      --gc: #1f4e5f;
+    }
+
+    html, body {
+      font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+      color: var(--fg);
+      background: var(--bg);
+    }
+
+    /* Giữ con trỏ 3D chuẩn cho canvas */
+    #canvas-container { cursor: grab; }
+    #canvas-container:active { cursor: grabbing; }
+    #canvas-container.place-mode { cursor: crosshair; }
+
+    /* ── Scrollbar sắc cạnh theo v11 ── */
+    .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .custom-scroll::-webkit-scrollbar-track { background: rgba(244, 239, 230, 0.05); }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(var(--acc-rgb), 0.55); border-radius: 0; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: var(--acc); }
+
+    /* ── Chữ ký Gnaig ở trên cùng ── */
+    body > div.fixed.top-1 > span {
+      font-weight: 900 !important;
+      letter-spacing: 0.26em !important;
+      color: var(--fg) !important;
+      background: var(--card-deep);
+      padding: 2px 12px;
+      border: 1.5px solid var(--fg);
+      border-top: 3px solid var(--acc);
+      clip-path: polygon(0 0, 100% 0, 100% 70%, 92% 100%, 0 100%);
+    }
+
+    /* ── Bề mặt panel & modal kiểu v11 (cắt góc, viền sắc, thanh đất nung) ── */
+    .glass {
+      background: rgba(22, 20, 18, 0.88) !important;
+      backdrop-filter: blur(12px) saturate(115%) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(115%) !important;
+      border: 1.5px solid var(--line) !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+    }
+    .glass-light {
+      background: rgba(28, 25, 22, 0.88) !important;
+      border: 1.5px solid rgba(244, 239, 230, 0.22) !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+    }
+
+    /* Thanh accent đất nung ở đỉnh các modal & sidebar */
+    #loader-overlay > .glass,
+    #wish-modal > .glass,
+    #detail-modal > .glass,
+    #bday-modal > .glass,
+    #code-modal > .glass,
+    #share-modal > .glass,
+    #simple-card-view,
+    #control-panel,
+    #decor-panel,
+    #events-panel,
+    #wish-wall {
+      background: rgba(22, 20, 18, 0.94) !important;
+      border: 1.5px solid rgba(244, 239, 230, 0.28) !important;
+      border-top: 5px solid var(--acc) !important;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%);
+    }
+    #decor-panel, #events-panel, #wish-wall {
+      border-top-color: var(--gb) !important;
+    }
+    #share-modal > .glass {
+      border-top-color: var(--ga) !important;
+    }
+    #code-modal > .glass {
+      border-top-color: var(--gb) !important;
+    }
+    #detail-modal > .glass {
+      border-top-color: var(--acc) !important;
+    }
+
+    /* Header thẻ tiêu đề cây thông */
+    #tree-title-card {
+      background: rgba(22, 20, 18, 0.86) !important;
+      border: 1.5px solid rgba(244, 239, 230, 0.35) !important;
+      border-left: 4px solid var(--acc) !important;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+    }
+    #tree-title-label {
+      background: none !important;
+      -webkit-text-fill-color: var(--fg) !important;
+      color: var(--fg) !important;
+      font-weight: 900 !important;
+      letter-spacing: -0.02em;
+    }
+    #stats-label { color: var(--mut) !important; }
+
+    /* Tiền tố // đặc trưng của v11 cho tiêu đề modal & panel */
+    #control-panel > div:first-child h2::before,
+    #decor-panel > div:first-child h2::before,
+    #events-panel > div:first-child h2::before,
+    #wish-wall > div:first-child h2::before,
+    #wish-modal h3::before,
+    #code-modal h3::before,
+    #share-modal h3::before,
+    #bday-modal h3::before {
+      content: "// ";
+      color: var(--acc);
+      font-weight: 900;
+    }
+    #control-panel > div:first-child h2,
+    #decor-panel > div:first-child h2,
+    #events-panel > div:first-child h2,
+    #wish-wall > div:first-child h2,
+    #wish-modal h3,
+    #detail-modal h3,
+    #bday-modal h3,
+    #code-modal h3,
+    #share-modal h3,
+    #simple-card-view h2 {
+      color: var(--fg) !important;
+      font-weight: 900 !important;
+      letter-spacing: -0.015em;
+    }
+
+    /* ── Thanh nút điều hướng đáy & zoom ── */
+    nav > .glass {
+      background: rgba(22, 20, 18, 0.90) !important;
+      border: 1.5px solid rgba(244, 239, 230, 0.35) !important;
+      border-top: 3px solid var(--acc) !important;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+    }
+    div.fixed.right-3.bottom-20.glass {
+      background: rgba(22, 20, 18, 0.88) !important;
+      border: 1.5px solid rgba(244, 239, 230, 0.35) !important;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+    }
+
+    /* ── Nền màn chào mừng kiểu v11 (lưới dọc editorial nhẹ) ── */
+    #loader-overlay {
+      background:
+        repeating-linear-gradient(90deg, transparent 0 58px, rgba(244, 239, 230, 0.045) 58px 59px),
+        radial-gradient(circle at 86% 12%, rgba(242, 177, 52, 0.14), transparent 40%),
+        radial-gradient(circle at 8% 92%, rgba(46, 139, 87, 0.16), transparent 44%),
+        rgba(18, 16, 14, 0.84) !important;
+      backdrop-filter: blur(8px) !important;
+    }
+    #wl-heading {
+      background: none !important;
+      -webkit-text-fill-color: var(--fg) !important;
+      color: var(--fg) !important;
+      font-weight: 900 !important;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+    #load-status {
+      color: var(--mut) !important;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    /* Thanh tiến trình kiểu v11 .in-bar */
+    #loader-overlay div.h-1\.5 {
+      height: 8px !important;
+      border-radius: 0 !important;
+      background: var(--line) !important;
+      clip-path: polygon(0 0, 100% 0, 98% 100%, 0 100%);
+    }
+    #load-bar {
+      background: var(--acc) !important;
+      border-radius: 0 !important;
+    }
+    /* Khung nhập mã 4 số ở màn chào mừng */
+    #loader-overlay .border-2.border-amber-400\/50 {
+      background: rgba(28, 25, 22, 0.94) !important;
+      border: 2px solid var(--gb) !important;
+      border-left: 6px solid var(--gb) !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+    }
+    #wl-code-title {
+      color: var(--gb) !important;
+      font-weight: 900 !important;
+      letter-spacing: 0.12em !important;
+    }
+
+    /* ── Tất cả các nút: cắt góc, không bo tròn, tương phản mạnh giống v11 .lb ── */
+    .glass-btn,
+    button,
+    #btn-enter-scene,
+    #btn-open-code-welcome,
+    #btn-open-code-modal,
+    #btn-hang-auto,
+    #btn-confirm-bday-inline,
+    #btn-confirm-bday-popup,
+    #btn-open-wish-from-decor,
+    #btn-open-wish-from-wall,
+    #btn-trigger-santa,
+    #btn-add-wish,
+    #btn-enter-dev-zone,
+    #btn-generate-new-code,
+    #btn-copy-share,
+    #btn-simple-card-enter,
+    #btn-enter-special-tree,
+    #btn-enter-hayang-tree,
+    #btn-replay-card,
+    #btn-replay-hayang-card,
+    #btn-cancel-place,
+    #btn-exit-dev-zone {
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      background-image: none !important;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease !important;
+    }
+
+    .glass-btn {
+      background: rgba(28, 25, 22, 0.85) !important;
+      border: 1.5px solid rgba(244, 239, 230, 0.34) !important;
+      color: var(--fg) !important;
+      font-weight: 700;
+      clip-path: polygon(0 0, 100% 0, 100% 68%, 90% 100%, 0 100%);
+    }
+    .glass-btn:hover {
+      background: var(--fg) !important;
+      border-color: var(--fg) !important;
+      color: var(--bg) !important;
+      transform: translateY(-1px);
+    }
+    .glass-btn.active {
+      background: var(--acc) !important;
+      border-color: var(--acc) !important;
+      color: #fff !important;
+      font-weight: 800;
+    }
+    .glass-btn.gold-active {
+      background: var(--gb) !important;
+      border-color: var(--gb) !important;
+      color: #161412 !important;
+      font-weight: 900;
+    }
+
+    /* Các nút hành động chính (Primary — màu đất nung #e4572e hoặc xanh lá #2e8b57) */
+    #btn-enter-scene,
+    #btn-add-wish,
+    #btn-hang-auto,
+    #btn-confirm-bday-popup,
+    #btn-open-wish-from-decor,
+    #btn-open-wish-from-wall,
+    #btn-trigger-santa,
+    #btn-enter-special-tree,
+    #btn-enter-hayang-tree {
+      background: var(--acc) !important;
+      border: 1.5px solid var(--acc) !important;
+      color: #fff !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.04em;
+      clip-path: polygon(0 0, 100% 0, 100% 68%, 92% 100%, 0 100%);
+    }
+    #btn-enter-scene:hover,
+    #btn-add-wish:hover,
+    #btn-hang-auto:hover,
+    #btn-confirm-bday-popup:hover,
+    #btn-open-wish-from-decor:hover,
+    #btn-open-wish-from-wall:hover,
+    #btn-trigger-santa:hover,
+    #btn-enter-special-tree:hover,
+    #btn-enter-hayang-tree:hover {
+      background: var(--fg) !important;
+      border-color: var(--fg) !important;
+      color: var(--bg) !important;
+      transform: translateY(-1px);
+    }
+
+    #btn-open-code-welcome,
+    #btn-open-code-modal,
+    #btn-generate-new-code,
+    #btn-copy-share,
+    #btn-simple-card-enter {
+      background: var(--ga) !important;
+      border: 1.5px solid var(--ga) !important;
+      color: #fff !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.06em;
+      clip-path: polygon(0 0, 100% 0, 100% 68%, 91% 100%, 0 100%);
+    }
+    #btn-open-code-welcome:hover,
+    #btn-open-code-modal:hover,
+    #btn-generate-new-code:hover,
+    #btn-copy-share:hover,
+    #btn-simple-card-enter:hover {
+      background: var(--fg) !important;
+      border-color: var(--fg) !important;
+      color: var(--bg) !important;
+    }
+
+    #btn-confirm-bday-inline {
+      background: var(--gb) !important;
+      border: 1.5px solid var(--gb) !important;
+      color: #161412 !important;
+      font-weight: 900 !important;
+      clip-path: polygon(0 0, 100% 0, 100% 68%, 94% 100%, 0 100%);
+    }
+    #btn-confirm-bday-inline:hover {
+      background: var(--fg) !important;
+      border-color: var(--fg) !important;
+      color: var(--bg) !important;
+    }
+
+    #btn-enter-dev-zone {
+      background: var(--gc) !important;
+      border: 1.5px solid var(--gc) !important;
+      color: #f4efe6 !important;
+      font-weight: 800 !important;
+      clip-path: polygon(0 0, 100% 0, 100% 68%, 93% 100%, 0 100%);
+    }
+    #btn-enter-dev-zone:hover {
+      background: var(--acc) !important;
+      border-color: var(--acc) !important;
+      color: #fff !important;
+    }
+
+    /* Nút đóng (×) kiểu v11 .cr-x */
+    #btn-close-panel,
+    #btn-close-decor,
+    #btn-close-events,
+    #btn-close-wishes,
+    #btn-close-wish-modal,
+    #btn-close-detail,
+    #btn-close-bday,
+    #btn-close-code-modal,
+    #btn-close-share,
+    #btn-close-card {
+      width: 30px !important;
+      height: 30px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: var(--fg) !important;
+      color: var(--bg) !important;
+      border: 0 !important;
+      font-size: 16px !important;
+      font-weight: 900 !important;
+      line-height: 1 !important;
+      padding: 0 !important;
+      clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%) !important;
+    }
+    #btn-close-card {
+      width: 38px !important;
+      height: 38px !important;
+      font-size: 18px !important;
+    }
+    #btn-close-panel:hover,
+    #btn-close-decor:hover,
+    #btn-close-events:hover,
+    #btn-close-wishes:hover,
+    #btn-close-wish-modal:hover,
+    #btn-close-detail:hover,
+    #btn-close-bday:hover,
+    #btn-close-code-modal:hover,
+    #btn-close-share:hover,
+    #btn-close-card:hover {
+      background: var(--acc) !important;
+      color: #fff !important;
+    }
+
+    /* Nút chọn ngôn ngữ */
+    .lang-btn {
+      border: 1.5px solid rgba(244, 239, 230, 0.35) !important;
+      border-radius: 0 !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.08em;
+      clip-path: polygon(0 0, 100% 0, 100% 70%, 84% 100%, 0 100%);
+    }
+    .lang-btn.bg-amber-500\/85 {
+      background: var(--acc) !important;
+      border-color: var(--acc) !important;
+      color: #fff !important;
+    }
+    .lang-btn.bg-white\/10 {
+      background: transparent !important;
+      color: var(--fg) !important;
+    }
+    .lang-btn.bg-white\/10:hover {
+      background: var(--fg) !important;
+      color: var(--bg) !important;
+    }
+
+    /* Nút nhỏ: hủy, thoát, bật/tắt aurora/garland/sfx */
+    #btn-cancel-place,
+    #btn-exit-dev-zone {
+      background: var(--acc) !important;
+      color: #fff !important;
+      font-weight: 800 !important;
+      border: 0 !important;
+      clip-path: polygon(0 0, 100% 0, 100% 70%, 88% 100%, 0 100%);
+    }
+    #btn-aurora-toggle,
+    #btn-garland-toggle,
+    #btn-sfx-toggle {
+      border: 1.5px solid rgba(244, 239, 230, 0.35) !important;
+      font-weight: 800 !important;
+      clip-path: polygon(0 0, 100% 0, 100% 70%, 84% 100%, 0 100%);
+    }
+
+    /* Nút zoom vuông cắt góc */
+    #btn-zoom-in, #btn-zoom-out, #btn-zoom-reset {
+      clip-path: polygon(0 0, 100% 0, 100% 74%, 74% 100%, 0 100%) !important;
+    }
+
+    /* Swatches chọn màu vuông kiểu v11 .sw */
+    .dcolor-opt, .color-opt {
+      border-radius: 0 !important;
+      clip-path: none !important;
+      border: 2px solid transparent !important;
+    }
+    .dcolor-opt.border-white, .color-opt.border-white {
+      border-color: var(--fg) !important;
+      box-shadow: 2px 2px 0 var(--fg) !important;
+    }
+
+    /* ── Nhãn badge / pill kiểu v11 ── */
+    #tier-badge-top,
+    #unlock-badge {
+      border-radius: 0 !important;
+      font-weight: 900 !important;
+      letter-spacing: 0.08em !important;
+      text-transform: uppercase;
+      clip-path: polygon(0 0, 100% 0, 100% 66%, 88% 100%, 0 100%);
+    }
+
+    /* ── Inputs, textarea, select kiểu v11 .li ── */
+    input[type="text"],
+    input[readonly],
+    textarea,
+    select {
+      border-radius: 0 !important;
+      background: #12100e !important;
+      border: 1.5px solid rgba(244, 239, 230, 0.32) !important;
+      color: var(--fg) !important;
+      box-shadow: none !important;
+    }
+    input[type="text"]:focus,
+    textarea:focus,
+    select:focus {
+      outline: 2px solid var(--acc) !important;
+      outline-offset: 1px;
+      border-color: var(--acc) !important;
+    }
+    label[for="wish-photo-input"],
+    #wish-modal label.border-dashed {
+      border-radius: 0 !important;
+      border: 1.5px dashed rgba(244, 239, 230, 0.4) !important;
+      background: #12100e !important;
+      color: var(--fg) !important;
+      font-weight: 700;
+    }
+    label[for="wish-photo-input"]:hover,
+    #wish-modal label.border-dashed:hover {
+      border-color: var(--acc) !important;
+      color: var(--acc) !important;
+    }
+
+    /* ── Thanh trượt range sắc cạnh ── */
+    input[type="range"] {
+      border-radius: 0 !important;
+      height: 6px !important;
+      background: var(--line) !important;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      border-radius: 0 !important;
+      width: 14px !important;
+      height: 16px !important;
+      background: var(--acc) !important;
+      border: 2px solid var(--fg) !important;
+      box-shadow: none !important;
+    }
+    input[type="range"]::-moz-range-thumb {
+      border-radius: 0 !important;
+      width: 14px !important;
+      height: 16px !important;
+      background: var(--acc) !important;
+      border: 2px solid var(--fg) !important;
+      box-shadow: none !important;
+    }
+
+    /* ── Khóa xoay ngày sinh kiểu v11 ── */
+    .lock-dial button {
+      border-radius: 0 !important;
+      background: #1c1916 !important;
+      border: 1px solid rgba(244, 239, 230, 0.28) !important;
+      color: var(--fg) !important;
+      clip-path: polygon(0 0, 100% 0, 100% 72%, 78% 100%, 0 100%);
+    }
+    .lock-dial button:hover {
+      background: var(--acc) !important;
+      border-color: var(--acc) !important;
+      color: #fff !important;
+    }
+    .lock-digit {
+      border-radius: 0 !important;
+      background: #12100e !important;
+      border: 1.5px solid var(--gb) !important;
+      color: var(--fg) !important;
+      box-shadow: none !important;
+      font-weight: 900 !important;
+    }
+    .lock-unlocked .lock-digit {
+      background: rgba(46, 139, 87, 0.16) !important;
+      border-color: var(--ga) !important;
+      color: #6ee7b7 !important;
+      box-shadow: none !important;
+    }
+
+    /* ── Thẻ trang trí kéo thả ── */
+    .decor-item {
+      border-radius: 0 !important;
+      background: #12100e !important;
+      border: 1.5px solid rgba(244, 239, 230, 0.28) !important;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+      transition: transform 0.2s ease, border-color 0.2s ease !important;
+    }
+    .decor-item:hover {
+      border-color: var(--acc) !important;
+      transform: translateY(-2px);
+    }
+
+    /* ── Toast thông báo kiểu v11 .whale-bubble ── */
+    .toast {
+      background: var(--card-deep) !important;
+      color: var(--fg) !important;
+      border: 2px solid var(--fg) !important;
+      border-radius: 0 !important;
+      box-shadow: 5px 5px 0 var(--acc) !important;
+      font-weight: 700 !important;
+    }
+
+    /* ── Banner đặt đồ, banner lời chào, dev-zone HUD ── */
+    #place-banner,
+    #custom-greeting-banner,
+    #dev-zone-hud {
+      border-radius: 0 !important;
+      background: rgba(22, 20, 18, 0.92) !important;
+      border: 2px solid var(--fg) !important;
+      border-left: 5px solid var(--acc) !important;
+    }
+
+    /* ── Khung chi tiết lời chúc & hình ảnh ── */
+    #detail-message {
+      border-radius: 0 !important;
+      background: #12100e !important;
+      border: 1.5px solid var(--line) !important;
+      border-left: 4px solid var(--acc) !important;
+      color: var(--fg) !important;
+    }
+    #detail-photo, #wish-photo-preview {
+      border-radius: 0 !important;
+      border: 2px solid var(--fg) !important;
+    }
+
+    /* ── Nền overlay modal & thiệp ── */
+    #wish-modal, #detail-modal, #bday-modal, #code-modal, #share-modal {
+      background: rgba(18, 16, 14, 0.78) !important;
+      backdrop-filter: blur(4px) !important;
+    }
+    #card-overlay {
+      background:
+        repeating-linear-gradient(90deg, transparent 0 58px, rgba(244, 239, 230, 0.05) 58px 59px),
+        rgba(18, 16, 14, 0.92) !important;
+    }
+
+    /* ── Khung thiệp đặc biệt (Thảo Nguyên & Hayang) ── */
+    #special-card-view,
+    #special-card-hayang-view {
+      border-radius: 0 !important;
+      border: 2px solid var(--fg) !important;
+      border-top: 6px solid var(--acc) !important;
+      box-shadow: none !important;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
+    }
+    #special-card-view .bg-\[\#fffdf8\],
+    #special-card-hayang-view .bg-\[\#fffdf8\] {
+      background: #f4efe6 !important;
+      color: #161412 !important;
+    }
+    #special-card-view .mascot-badge,
+    #special-card-view .milestone-item > div:last-child,
+    #special-card-view span.rounded-full,
+    #special-card-hayang-view .mascot-badge,
+    #special-card-hayang-view .milestone-item > div:last-child,
+    #special-card-hayang-view span.rounded-full {
+      border-radius: 0 !important;
+    }
+    #special-card-view .milestone-item > div:last-child,
+    #special-card-hayang-view .milestone-item > div:last-child {
+      border-width: 1.5px !important;
+      border-color: #161412 !important;
+      box-shadow: 3px 3px 0 rgba(22, 20, 18, 0.16) !important;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+    }
+    #btn-replay-card,
+    #btn-replay-hayang-card {
+      background: #f4efe6 !important;
+      border: 1.5px solid #161412 !important;
+      color: #161412 !important;
+      font-weight: 800 !important;
+      clip-path: polygon(0 0, 100% 0, 100% 68%, 88% 100%, 0 100%);
+    }
+    #btn-replay-card:hover,
+    #btn-replay-hayang-card:hover {
+      background: #161412 !important;
+      color: #f4efe6 !important;
+    }
+
+    /* ── Nhãn uppercase phụ theo kiểu v11 ── */
+    #control-panel label.uppercase,
+    #events-panel h3 {
+      letter-spacing: 0.12em !important;
+      color: var(--mut) !important;
+      font-weight: 800 !important;
+    }
+    #generated-code-display {
+      color: var(--gb) !important;
+    }
+    #wish-list-container > div {
+      border-left: 3px solid var(--acc) !important;
+    }
+
   </style>
 </head>
 <body>
@@ -686,7 +1326,7 @@
     </div>
   </div>
 
-  <!-- Overlay: Greeting Card (Simple for Normal / Reindeer Path Special for 12-02-2008) -->
+  <!-- Overlay: Greeting Card (Simple for Normal / Reindeer Path Special for 12-10-2008) -->
   <div id="card-overlay" class="hidden fixed inset-0 z-[70] bg-gradient-to-br from-[#0a0f24]/95 via-[#1f102e]/95 to-[#0b132b]/95 backdrop-blur-md flex items-center justify-center p-4 overflow-hidden">
     <!-- Close button -->
     <button id="btn-close-card" class="fixed top-4 right-4 z-[75] glass-btn rounded-full w-10 h-10 flex items-center justify-center text-white text-xl leading-none">&times;</button>
@@ -700,7 +1340,7 @@
       <button id="btn-simple-card-enter" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-bold text-sm">Khám phá Full Tier 🎁</button>
     </div>
 
-    <!-- Special 2-Page Open Greeting Card for Nguyễn Huỳnh Thảo Nguyên (12 - 02 - 2008) -->
+    <!-- Special 2-Page Open Greeting Card for Nguyễn Huỳnh Thảo Nguyên (12 - 10 - 2008) -->
     <div id="special-card-view" class="hidden w-full max-w-4xl max-h-[88vh] flex flex-col sm:flex-row rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-200/50 bg-[#fffdf8]">
       <!-- Left Page: Pixel-Art Merry Christmas Cover -->
       <div class="relative w-full sm:w-1/2 bg-[#0b1736] shrink-0 overflow-hidden">
@@ -746,6 +1386,57 @@
           <button id="btn-replay-card" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-700">↺ Xem lại</button>
           <button id="btn-enter-special-tree" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 hover:opacity-95 text-white text-sm font-extrabold shadow-lg">
             💖 Mở cây thông của voiu
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Special 2-Page Open Greeting Card for Hayang (25 - 05 - 2001 / 05 - 25 - 2001) -->
+    <div id="special-card-hayang-view" class="hidden w-full max-w-4xl max-h-[88vh] flex flex-col sm:flex-row rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-200/50 bg-[#fffdf8]">
+      <!-- Left Page: Pixel-Art Merry Christmas Cover -->
+      <div class="relative w-full sm:w-1/2 bg-[#0b1736] shrink-0 overflow-hidden">
+        <img src="https://ztfbgikzyfcqdynrgfct.supabase.co/storage/v1/object/public/tree-photos/special-card-cover.jpg" alt="Merry Christmas Card" class="w-full h-56 sm:h-full object-cover" />
+        <div class="hidden sm:block absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-black/25 to-transparent pointer-events-none"></div>
+      </div>
+
+      <!-- Right Page: White Paper Page with Winding Reindeer Sleigh -->
+      <div class="relative w-full sm:w-1/2 min-h-[380px] sm:min-h-[500px] bg-[#fffdf8] text-slate-800 p-5 flex flex-col justify-between overflow-hidden">
+        <div class="text-center z-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-rose-100 border border-rose-200 text-rose-600 text-[11px] font-bold">💖 Gửi Hayang</span>
+        </div>
+
+        <!-- Winding S-Curve Path on White Page -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 500" preserveAspectRatio="none">
+          <path id="hayang-sleigh-route-path" d="M 30 70 C 210 85, 340 165, 200 245 C 65 320, 120 395, 360 430" fill="none" stroke="rgba(225,29,72,0.28)" stroke-width="3" stroke-dasharray="8 8" />
+        </svg>
+        <div id="hayang-card-sleigh-runner" class="absolute z-20 text-3xl pointer-events-none drop-shadow-md" style="left: 8%; top: 14%; transform: translate(-50%,-50%)">🛷🦌</div>
+
+        <!-- 3 Milestones with Pop-up Mascots -->
+        <div class="relative z-10 flex-1 flex flex-col justify-around py-3 px-1 gap-2">
+          <div id="hy-ms-1" class="milestone-item flex items-center gap-3 self-start max-w-[90%]">
+            <div class="mascot-badge w-11 h-11 rounded-2xl bg-amber-100 border border-amber-300 flex items-center justify-center text-2xl shrink-0 shadow-sm">🧸</div>
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 font-semibold shadow-sm">
+              Món quà nhỏ thôi, mong Hayang vui
+            </div>
+          </div>
+          <div id="hy-ms-2" class="milestone-item flex items-center gap-3 self-end flex-row-reverse max-w-[90%]">
+            <div class="mascot-badge w-11 h-11 rounded-2xl bg-sky-100 border border-sky-300 flex items-center justify-center text-2xl shrink-0 shadow-sm">🐰</div>
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 font-semibold text-right shadow-sm">
+              Làm việc chăm nhớ giữ sức khỏe nha &lt;3
+            </div>
+          </div>
+          <div id="hy-ms-3" class="milestone-item flex items-center gap-3 self-start max-w-[90%]">
+            <div class="mascot-badge w-11 h-11 rounded-2xl bg-rose-100 border border-rose-300 flex items-center justify-center text-2xl shrink-0 shadow-sm">🦊</div>
+            <div class="bg-rose-50 border border-rose-200 rounded-2xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 font-semibold shadow-sm">
+              Em custom riêng cái này cho Hayang đó
+            </div>
+          </div>
+        </div>
+
+        <div class="z-10 flex gap-2 pt-2">
+          <button id="btn-replay-hayang-card" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-700">↺ Xem lại</button>
+          <button id="btn-enter-hayang-tree" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 hover:opacity-95 text-white text-sm font-extrabold shadow-lg">
+            💖 Mở cây thông của Hayang
           </button>
         </div>
       </div>
@@ -2918,11 +3609,22 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
   }
 
   // ==================== BIRTHDAY ROTARY DIALS (DD - MM - YYYY) ====================
-  // Special date: 12 - 02 - 2008 (Nguyễn Huỳnh Thảo Nguyên)
-  const SPECIAL_BDAY = '12022008';
+  // Special date: 12 - 10 - 2008 (Nguyễn Huỳnh Thảo Nguyên)
+  const SPECIAL_BDAY = '12102008';
+  // Special dates for Hayang: 25 - 05 - 2001 (DDMMYYYY) or 05 - 25 - 2001 (MMDDYYYY)
+  const HAYANG_BDAYS = ['25052001', '05252001'];
   const bdayDigits = [0, 1, 0, 1, 2, 0, 0, 8];
   let bdayConfirmed = false;
   let sleighCardTimer = null;
+
+  const HAYANG_WISHES = [
+    { id: 'hy1', name: 'Gnaig gửi Hayang', text: 'Giáng sinh năm nay chúc Hayang luôn vui vẻ và hạnh phúc, cảm ơn Hayang đã luôn đồng hành suốt thời gian qua 💖', shape: 'heart', color: '#f472b6', likes: 99, pos: [0.3, 5.5, 1.5], ts: '25/12' },
+    { id: 'hy2', name: 'Cho Hayang', text: 'Món quà nhỏ thôi nhưng em tự tay custom từng chút cho Hayang đó, mong Hayang nhìn thấy sẽ mỉm cười thật tươi nha!', shape: 'star', color: '#fbbf24', likes: 99, pos: [-1.2, 4.3, 1.75], ts: '25/12' },
+    { id: 'hy3', name: 'Nhắc nhẹ Hayang', text: 'Dạo này làm việc vất vả rồi, Hayang nhớ ăn uống đầy đủ với ngủ sớm giữ sức khỏe đó nghe chưa <3', shape: 'bell', color: '#fda4af', likes: 99, pos: [1.55, 3.55, 1.52], ts: '25/12' },
+    { id: 'hy4', name: 'Gửi Hayang', text: 'Mong sang năm mới Hayang luôn vui vẻ, bình an, muốn gì được nấy, bớt suy nghĩ nhiều lại nha.', shape: 'snowflake', color: '#f9a8d4', likes: 99, pos: [-1.72, 3.15, -1.1], ts: '25/12' },
+    { id: 'hy5', name: 'Cho Hayang', text: 'Cảm ơn Hayang đã là một điều thật đặc biệt trong những ngày bình thường nhất của em ✨', shape: 'diamond', color: '#fb7185', likes: 99, pos: [0.5, 2.8, -2.28], ts: '25/12' },
+    { id: 'hy6', name: 'Merry Christmas', text: 'Noel năm nay hay nhiều năm sau nữa, mong Hayang vẫn luôn thấy ấm áp như bây giờ 🥰', shape: 'heart', color: '#ec4899', likes: 99, pos: [-0.85, 6.0, -0.92], ts: '25/12' }
+  ];
 
   const THAO_NGUYEN_WISHES = [
     { id: 'tn1', name: 'Gnaig gửi Nguyên', text: 'Giáng sinh thứ 2 em có chị đó Nguyên ơi, cảm ơn chiiu đã luôn ở cạnh em suốt thời gian qua 💖', shape: 'heart', color: '#f472b6', likes: 99, pos: [0.3, 5.5, 1.5], ts: '25/12' },
@@ -2963,9 +3665,69 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     rebuildOrnaments();
   }
 
+  function applySpecialHayangTree() {
+    isSpecialLoveTree = true;
+    isSecretUnlocked = true;
+    treeMeta = {
+      title: 'Cây thông của Hayang 💖',
+      greeting: 'Giáng sinh an lành nha Hayang — món quà nhỏ em custom riêng cho Hayang đó ✨'
+    };
+    wishes = HAYANG_WISHES.map(w => ({ ...w, pos: [...w.pos] }));
+    applyTheme('candy');
+    setLightMode('warm');
+    loveHeartsGroup.visible = true;
+    applySecretLockState();
+    saveState();
+    rebuildOrnaments();
+  }
+
+  function playHayangCardAnimation() {
+    const overlay = document.getElementById('card-overlay');
+    document.getElementById('simple-card-view').classList.add('hidden');
+    document.getElementById('special-card-view').classList.add('hidden');
+    document.getElementById('special-card-hayang-view').classList.remove('hidden');
+    overlay.classList.remove('hidden');
+    ['hy-ms-1', 'hy-ms-2', 'hy-ms-3'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('revealed');
+    });
+    const runner = document.getElementById('hayang-card-sleigh-runner');
+    const pathEl = document.getElementById('hayang-sleigh-route-path');
+    if (sleighCardTimer) clearInterval(sleighCardTimer);
+    let p = 0;
+    const totalLen = pathEl ? pathEl.getTotalLength() : 0;
+    const milestones = [
+      { t: 0.22, id: 'hy-ms-1' },
+      { t: 0.56, id: 'hy-ms-2' },
+      { t: 0.88, id: 'hy-ms-3' }
+    ];
+    sleighCardTimer = setInterval(() => {
+      p += 0.013;
+      if (pathEl && totalLen > 0) {
+        const pt = pathEl.getPointAtLength(Math.min(1, p) * totalLen);
+        runner.style.left = (pt.x / 400) * 100 + '%';
+        runner.style.top = (pt.y / 500) * 100 + '%';
+      }
+      milestones.forEach(m => {
+        if (p >= m.t) {
+          const el = document.getElementById(m.id);
+          if (el && !el.classList.contains('revealed')) {
+            el.classList.add('revealed');
+            playLockClick(true);
+          }
+        }
+      });
+      if (p >= 1) {
+        clearInterval(sleighCardTimer);
+        sleighCardTimer = null;
+      }
+    }, 55);
+  }
+
   function playSpecialCardAnimation() {
     const overlay = document.getElementById('card-overlay');
     document.getElementById('simple-card-view').classList.add('hidden');
+    document.getElementById('special-card-hayang-view').classList.add('hidden');
     document.getElementById('special-card-view').classList.remove('hidden');
     overlay.classList.remove('hidden');
     ['ms-1', 'ms-2', 'ms-3'].forEach(id => {
@@ -3008,6 +3770,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
   function showSimpleCard(dateStr) {
     const overlay = document.getElementById('card-overlay');
     document.getElementById('special-card-view').classList.add('hidden');
+    document.getElementById('special-card-hayang-view').classList.add('hidden');
     document.getElementById('simple-card-view').classList.remove('hidden');
     document.getElementById('simple-card-text').textContent =
       `Cảm ơn cậu (${dateStr}) đã ghé thăm cây thông nhỏ này! Chúc cậu một mùa Giáng sinh an lành, ấm áp và thật nhiều niềm vui nha ✨`;
@@ -3016,10 +3779,11 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
   function confirmBirthday(silentIfNormal = false) {
     const code = bdayDigits.join('');
+    const isHayang = HAYANG_BDAYS.includes(code);
     const dd = parseInt(code.slice(0, 2), 10);
     const mm = parseInt(code.slice(2, 4), 10);
     const yyyy = parseInt(code.slice(4, 8), 10);
-    if (dd < 1 || dd > 31 || mm < 1 || mm > 12 || yyyy < 1940 || yyyy > 2026) {
+    if (!isHayang && (dd < 1 || dd > 31 || mm < 1 || mm > 12 || yyyy < 1940 || yyyy > 2026)) {
       if (!silentIfNormal) showToast('⚠️ Ngày sinh chưa hợp lệ (DD: 01–31, MM: 01–12).');
       return;
     }
@@ -3035,6 +3799,12 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
       launchFirework();
       setTimeout(() => launchFirework(), 260);
       playSpecialCardAnimation();
+    } else if (isHayang) {
+      applySpecialHayangTree();
+      playSFX('santa');
+      launchFirework();
+      setTimeout(() => launchFirework(), 260);
+      playHayangCardAnimation();
     } else if (!silentIfNormal) {
       applySecretLockState();
       playSFX('chime');
@@ -3068,7 +3838,8 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
         const step = (delta) => {
           bdayDigits[idx] = (bdayDigits[idx] + delta + 10) % 10;
           syncAllDialsUI();
-          if (bdayDigits.join('') === SPECIAL_BDAY) {
+          const curCode = bdayDigits.join('');
+          if (curCode === SPECIAL_BDAY || HAYANG_BDAYS.includes(curCode)) {
             confirmBirthday(false);
           } else {
             playLockClick(false);
@@ -3094,6 +3865,8 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
   document.getElementById('btn-simple-card-enter').addEventListener('click', () => document.getElementById('card-overlay').classList.add('hidden'));
   document.getElementById('btn-enter-special-tree').addEventListener('click', () => document.getElementById('card-overlay').classList.add('hidden'));
   document.getElementById('btn-replay-card').addEventListener('click', playSpecialCardAnimation);
+  document.getElementById('btn-enter-hayang-tree').addEventListener('click', () => document.getElementById('card-overlay').classList.add('hidden'));
+  document.getElementById('btn-replay-hayang-card').addEventListener('click', playHayangCardAnimation);
 
   // Click top-left tree title card to rename tree directly
   document.getElementById('tree-title-card').addEventListener('click', () => {
@@ -3110,7 +3883,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     currentUserName = rawName || 'Khách';
     document.getElementById('loader-overlay').classList.add('hidden-loader');
     const code = bdayDigits.join('');
-    if (code === SPECIAL_BDAY) {
+    if (code === SPECIAL_BDAY || HAYANG_BDAYS.includes(code)) {
       confirmBirthday(false);
     } else if (code !== '01012008') {
       confirmBirthday(false);
